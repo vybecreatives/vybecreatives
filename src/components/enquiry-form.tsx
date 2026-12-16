@@ -95,7 +95,7 @@ export function EnquiryForm({ initialService = "" }: { initialService?: string }
   );
 }
 
-function Field({ label, error, id, full = false, children }: { label: string; error?: string; id: string; full?: boolean; children: React.ReactNode }) {
+function Field({ label, error, id, full = false, children }: { label: string; error?: string | undefined; id: string; full?: boolean; children: React.ReactNode }) {
   return (
     <div className={full ? "sm:col-span-2" : ""}>
       <label htmlFor={id} className="text-[10px] font-semibold tracking-[0.12em] text-cream/55 uppercase">{label}</label>

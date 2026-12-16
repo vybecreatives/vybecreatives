@@ -10,7 +10,7 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
     <motion.div
       className={className}
       initial={reduceMotion ? false : { opacity: 0, y: 42, clipPath: "inset(0 0 18% 0)" }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+      whileInView={reduceMotion ? false : { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
       viewport={{ once: true, amount: 0.16 }}
       transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
     >
@@ -48,7 +48,7 @@ export function ButtonLink({ to, children, variant = "orange", className, search
     <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.98 }} className={cn("inline-flex", className)}>
       <Link
         to={to}
-        search={search}
+        {...(search ? { search } : {})}
         className={cn(
           "group inline-flex min-h-13 items-center justify-center gap-5 rounded-full px-6 py-3 text-xs font-bold tracking-[0.13em] uppercase transition-colors duration-300 sm:px-7",
           variant === "orange" && "bg-brand-orange text-ink hover:bg-brand-gold",
