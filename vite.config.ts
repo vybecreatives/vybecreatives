@@ -10,6 +10,31 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  plugins: [
+    {
+      name: "vybe:client-code-splitting",
+      configEnvironment(name) {
+        if (name !== "client") return;
+        return {
+          build: {
+            rolldownOptions: {
+              output: {
+                manualChunks(id) {
+                  if (!id.includes("node_modules")) return undefined;
+                  if (/[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return "vendor-react";
+                  if (/[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/.test(id)) return "vendor-motion";
+                  if (id.includes("@tanstack")) return "vendor-tanstack";
+                  if (id.includes("@supabase")) return "vendor-supabase";
+                  if (/[\\/]zod[\\/]/.test(id)) return "vendor-zod";
+                  return undefined;
+                },
+              },
+            },
+          },
+        };
+      },
+    },
+  ],
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

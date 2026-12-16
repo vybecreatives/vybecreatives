@@ -10,7 +10,7 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
     <motion.div
       className={className}
       initial={reduceMotion ? false : { opacity: 0, y: 42, clipPath: "inset(0 0 18% 0)" }}
-      whileInView={reduceMotion ? false : { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+      {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" } })}
       viewport={{ once: true, amount: 0.16 }}
       transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
     >
