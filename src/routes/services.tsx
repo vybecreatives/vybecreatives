@@ -41,15 +41,15 @@ function ServicesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumb }} />
       <PageHero
         ambient="services"
-        eyebrow="Services / Seven core disciplines"
+        eyebrow="Services / What we bring to the table"
         title={
           <>
-            Creative thinking.
+            Everything your brand
             <br />
-            <span className="text-gradient-brand">Intelligent execution.</span>
+            <span className="text-gradient-brand">needs to move forward.</span>
           </>
         }
-        copy="Every capability works together to take your brand from identity and content to websites, AI workflows, and mobile apps."
+        copy="From brand identity and digital marketing to content production, websites, AI-powered solutions, and mobile applications, we combine creativity and technology to bring your ideas to life."
       />
 
       <section className="border-b border-cream/10 bg-surface-charcoal py-7 text-cream">

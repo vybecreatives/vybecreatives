@@ -266,8 +266,8 @@ export const differentiators = [
   },
   {
     number: "04",
-    title: "One connected studio",
-    text: "Brand, marketing, content, UX, code, and automation under one roof—zero fragmented handoffs.",
+    title: "Unified execution",
+    text: "Brand, marketing, content, UX, code, and automation working together—zero fragmented handoffs.",
   },
   {
     number: "05",

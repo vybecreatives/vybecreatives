@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       ogTitle: "Vybe Creatives — Make Your Brand Impossible to Ignore",
       ogDescription:
-        "Branding, digital marketing, content production, websites, AI solutions, and mobile app development in one connected studio.",
+        "From building distinctive brands and compelling content to websites, AI solutions, and mobile apps—creativity and technology working together.",
     }),
   component: HomePage,
 });
@@ -97,12 +97,12 @@ function HomePage() {
             eyebrow="( What we do )"
             title={
               <>
-                Seven capabilities.
+                Creative thinking. Bold ideas.
                 <br />
-                <span className="text-gradient-brand">One connected studio.</span>
+                <span className="text-gradient-brand">Digital experiences.</span>
               </>
             }
-            copy="Open any discipline below to explore how we help brands grow, launch, and automate."
+            copy="From building distinctive brands and creating compelling content to developing digital experiences and intelligent solutions, we bring ideas to life through creativity and technology."
           />
           <div className="mt-14 sm:mt-20">
             <ServiceExplorer services={services} selectedId={selectedService} onSelect={setSelectedService} />

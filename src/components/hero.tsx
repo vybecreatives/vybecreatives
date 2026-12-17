@@ -41,7 +41,7 @@ export function Hero() {
             transition={{ delay: 0.3 }}
             className="eyebrow text-cream/65"
           >
-            Vybe Creatives <span className="mx-2 text-brand-orange">/</span> Ideas into identity
+            Vybe Creatives <span className="mx-2 text-brand-orange">/</span> Creative & Digital Studio
           </motion.p>
         </div>
 
