@@ -59,8 +59,8 @@ export function SiteFooter() {
             </div>
             <div className="col-span-2 sm:col-span-1">
               <p className="eyebrow text-cream/40">Start a conversation</p>
-              <p className="mt-5 max-w-[15rem] text-sm leading-6 text-cream/60">
-                Have a brand, website, AI workflow, or mobile product in mind? Let’s give it a direction.
+              <p className="mt-5 max-w-[16rem] text-sm leading-6 text-cream/60">
+                Have a brand, marketing campaign, content idea, website, AI workflow, or mobile app in mind? Let’s give it a direction.
               </p>
               <Link
                 to="/contact"
