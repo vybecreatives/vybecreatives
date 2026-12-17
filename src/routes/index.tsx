@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { AmbientCanvas } from "@/components/ambient-canvas";
 import { Hero } from "@/components/hero";
 import { ButtonLink, Reveal, SectionHeading } from "@/components/motion-primitives";
 import { ServiceExplorer } from "@/components/service-explorer";
@@ -8,7 +9,8 @@ import { ProjectCard } from "@/components/project-card";
 import { WhySection } from "@/components/why-section";
 import { ProcessSection } from "@/components/process-section";
 import { CtaSection } from "@/components/cta-section";
-import { capabilitiesMatrix, projects, services, studioVisuals } from "@/lib/content";
+import { VybeBrandSculpture } from "@/components/vybe-brand-sculpture";
+import { capabilitiesMatrix, projects, services } from "@/lib/content";
 import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -16,11 +18,11 @@ export const Route = createFileRoute("/")({
     buildPageHead({
       title: "Vybe Creatives | Creative & Digital Studio in Bangalore",
       description:
-        "Vybe Creatives is an independent creative technology studio in BTM Layout, Bengaluru crafting brand identities, websites, UI/UX, AI agents, and mobile apps.",
+        "Vybe Creatives is an independent creative technology studio crafting brand identities, websites, UI/UX, AI agents, and mobile apps.",
       path: "/",
       ogTitle: "Vybe Creatives — Creative Thinking. Distinctive Design. Intelligent Technology.",
       ogDescription:
-        "Creative technology studio in Bengaluru helping founders and growing businesses build brands, websites, AI workflows, and digital products.",
+        "Creative technology studio helping founders and growing businesses build brands, websites, AI workflows, and digital products.",
     }),
   component: HomePage,
 });
@@ -32,8 +34,9 @@ function HomePage() {
     <>
       <Hero />
 
-      <section id="introduction" className="border-b border-cream/10 bg-surface-charcoal py-24 text-cream sm:py-32">
-        <div className="shell grid gap-14 lg:grid-cols-12 lg:items-center">
+      <section id="introduction" className="relative overflow-hidden border-b border-cream/10 bg-surface-charcoal py-24 text-cream sm:py-32">
+        <AmbientCanvas variant="subtle" />
+        <div className="shell relative grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="eyebrow text-brand-gold">( Who we are )</p>
             <Reveal className="mt-8">
@@ -45,10 +48,10 @@ function HomePage() {
             </Reveal>
             <div className="mt-10 grid gap-6 border-t border-cream/12 pt-8 sm:grid-cols-2">
               <p className="text-base leading-7 text-cream/70">
-                Vybe Creatives operates at the intersection of brand identity, digital product craft, and practical technology—from our studio in BTM Layout, Bengaluru.
+                Vybe Creatives unites brand identity, product design, and practical engineering into one focused creative technology partnership.
               </p>
               <p className="text-base leading-7 text-cream/60">
-                Instead of splitting strategy, design, web engineering, and AI automation across disconnected vendors, we bring them into one focused partnership.
+                No fragmented handoffs between designers and developers—every idea moves seamlessly from strategy to launch.
               </p>
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
@@ -58,32 +61,18 @@ function HomePage() {
           </div>
 
           <Reveal delay={0.12} className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-sm border border-cream/12 bg-surface-graphite">
-              <img
-                src={studioVisuals.perspectiveShowcase.src}
-                alt={studioVisuals.perspectiveShowcase.alt}
-                width={studioVisuals.perspectiveShowcase.width}
-                height={studioVisuals.perspectiveShowcase.height}
-                loading="lazy"
-                className="aspect-[4/4.6] w-full object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent p-6">
-                <p className="font-mono text-[11px] tracking-[0.12em] text-brand-gold uppercase">
-                  Creative thinking · Distinctive design · Intelligent technology
-                </p>
-              </div>
-            </div>
+            <VybeBrandSculpture size="lg" />
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-background py-24 text-cream sm:py-32">
+      <section className="relative bg-background py-24 text-cream sm:py-32">
         <div className="shell">
           <SectionHeading
             eyebrow="( What we do )"
             title={
               <>
-                Six disciplines.
+                Five disciplines.
                 <br />
                 <span className="text-gradient-brand">One connected studio.</span>
               </>
@@ -101,8 +90,9 @@ function HomePage() {
 
       <WhySection />
 
-      <section className="border-t border-cream/10 bg-background py-24 text-cream sm:py-32">
-        <div className="shell">
+      <section className="relative overflow-hidden border-t border-cream/10 bg-background py-24 text-cream sm:py-32">
+        <AmbientCanvas variant="grid" className="opacity-45" />
+        <div className="shell relative">
           <SectionHeading
             eyebrow="( What we can build )"
             title={
@@ -119,7 +109,7 @@ function HomePage() {
               <Reveal
                 key={item.number}
                 delay={index * 0.06}
-                className="group flex flex-col justify-between rounded-sm border border-cream/12 bg-surface-charcoal p-7 transition-colors duration-300 hover:border-brand-orange/45 sm:p-9"
+                className="group flex flex-col justify-between rounded-sm border border-cream/12 bg-surface-charcoal/85 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/50 sm:p-9"
               >
                 <div>
                   <span className="font-mono text-xs text-brand-orange">{item.number}</span>
@@ -134,7 +124,7 @@ function HomePage() {
                   search={{ service: item.serviceId }}
                   className="mt-8 inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-cream/75 uppercase transition-colors group-hover:text-brand-gold"
                 >
-                  Explore capability <ArrowUpRight className="size-4 text-brand-orange" aria-hidden="true" />
+                  Explore capability <ArrowUpRight className="size-4 text-brand-orange transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
               </Reveal>
             ))}
@@ -142,8 +132,9 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-cream/10 bg-surface-charcoal py-24 text-cream sm:py-32">
-        <div className="shell">
+      <section className="relative overflow-hidden border-t border-cream/10 bg-surface-charcoal py-24 text-cream sm:py-32">
+        <AmbientCanvas variant="work" />
+        <div className="shell relative">
           {projects.length > 0 ? (
             <>
               <SectionHeading
@@ -172,16 +163,16 @@ function HomePage() {
           ) : (
             <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-6">
-                <p className="eyebrow text-brand-gold">( Our work / Archive in progress )</p>
+                <p className="eyebrow text-brand-gold">( Our work / Archive )</p>
                 <Reveal className="mt-6">
                   <h2 className="display-section text-cream">
-                    Good things are
+                    Something worth seeing
                     <br />
-                    <span className="text-gradient-brand">in the making.</span>
+                    <span className="text-gradient-brand">is taking shape.</span>
                   </h2>
                 </Reveal>
                 <p className="mt-6 max-w-lg text-base leading-7 text-cream/65">
-                  We’re shaping the next collection of ideas, experiences, and digital products. Our work will be here soon—curated honestly, without placeholder case studies.
+                  Our next collection of creative and digital work is in progress. Stay tuned.
                 </p>
                 <div className="mt-10 grid grid-cols-3 gap-4 border-t border-cream/12 pt-6">
                   {[
@@ -202,20 +193,7 @@ function HomePage() {
               </div>
 
               <Reveal delay={0.12} className="lg:col-span-6">
-                <div className="relative overflow-hidden rounded-sm border border-cream/12 bg-surface-graphite p-3">
-                  <img
-                    src={studioVisuals.portfolioTeaser.src}
-                    alt={studioVisuals.portfolioTeaser.alt}
-                    width={studioVisuals.portfolioTeaser.width}
-                    height={studioVisuals.portfolioTeaser.height}
-                    loading="lazy"
-                    className="aspect-[16/11] w-full rounded-sm object-cover opacity-85"
-                  />
-                  <div className="mt-3 flex items-center justify-between px-2 py-1 font-mono text-[11px] text-cream/55">
-                    <span>ARCHIVE / UPCOMING RELEASES</span>
-                    <span className="text-brand-gold">BENGALURU STUDIO</span>
-                  </div>
-                </div>
+                <VybeBrandSculpture size="md" />
               </Reveal>
             </div>
           )}

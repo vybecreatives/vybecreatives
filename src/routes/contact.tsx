@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { z } from "zod";
+import { AmbientCanvas } from "@/components/ambient-canvas";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PageHero } from "@/components/motion-primitives";
 import { services } from "@/lib/content";
@@ -12,11 +13,11 @@ export const Route = createFileRoute("/contact")({
     buildPageHead({
       title: "Contact Vybe Creatives | BTM Layout, Bangalore",
       description:
-        "Start a conversation with Vybe Creatives in BTM Layout, Bengaluru about brand identity, website development, UI/UX, AI agents, or mobile app projects.",
+        "Start a conversation with Vybe Creatives in BTM Layout, Bengaluru about brand identity, website development, AI agents, mobile apps, or UI/UX.",
       path: "/contact",
       ogTitle: "Let’s Make Something Meaningful — Vybe Creatives",
       ogDescription:
-        "Tell Vybe Creatives what you’re building. Creative technology studio in BTM Layout, Bengaluru.",
+        "Tell Vybe Creatives what you’re building. Located in BTM Layout, Bengaluru.",
     }),
   component: ContactPage,
 });
@@ -36,7 +37,7 @@ function ContactPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumb }} />
       <PageHero
-        eyebrow="Let’s talk / BTM Layout, Bengaluru"
+        eyebrow="Let’s talk"
         title={
           <>
             Let’s make something
@@ -44,11 +45,12 @@ function ContactPage() {
             <span className="text-gradient-brand">meaningful.</span>
           </>
         }
-        copy="Have a website in mind, a brand to build, an app to create, or a process you want to make smarter? Tell us what you’re thinking."
+        copy="Have a website in mind, a brand to build, an app to create, or a process you want to automate? Tell us what you’re thinking."
       />
 
-      <section className="bg-background py-20 text-cream sm:py-28">
-        <div className="shell grid gap-16 lg:grid-cols-12">
+      <section className="relative overflow-hidden bg-background py-20 text-cream sm:py-28">
+        <AmbientCanvas variant="subtle" />
+        <div className="shell relative grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow text-brand-gold">( Start a conversation )</p>
             <h2 className="mt-6 font-display text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-cream sm:text-4xl">
@@ -57,7 +59,7 @@ function ContactPage() {
               Or just the idea.
             </h2>
             <p className="mt-5 max-w-sm text-sm leading-7 text-cream/60">
-              Share what you know today—even a rough outline is enough to start a productive conversation.
+              Share what you know today—even a rough outline is enough to begin.
             </p>
 
             <div className="mt-10 space-y-6 border-t border-cream/15 pt-7">
@@ -85,7 +87,7 @@ function ContactPage() {
             </div>
           </div>
 
-          <div className="relative rounded-sm border border-cream/12 bg-surface-charcoal p-6 sm:p-10 lg:col-span-8">
+          <div className="relative rounded-sm border border-cream/12 bg-surface-charcoal/90 p-6 sm:p-10 lg:col-span-8">
             <EnquiryForm initialService={initialService} />
           </div>
         </div>

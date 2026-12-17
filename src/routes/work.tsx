@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { z } from "zod";
+import { AmbientCanvas } from "@/components/ambient-canvas";
 import { CtaSection } from "@/components/cta-section";
 import { ButtonLink, PageHero, Reveal } from "@/components/motion-primitives";
 import { ProjectCard } from "@/components/project-card";
-import { projectCategories, projects, studioVisuals } from "@/lib/content";
+import { VybeBrandSculpture } from "@/components/vybe-brand-sculpture";
+import { projectCategories, projects } from "@/lib/content";
 import { buildBreadcrumbJsonLd, buildPageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -14,10 +16,10 @@ export const Route = createFileRoute("/work")({
     buildPageHead({
       title: "Our Work | Vybe Creatives — Creative Digital Studio",
       description:
-        "Vybe Creatives portfolio archive in Bengaluru. We are preparing a curated collection of branding, website, UI/UX, AI, and mobile product work.",
+        "Vybe Creatives portfolio archive. Our next collection of creative and digital work is in progress.",
       path: "/work",
       ogTitle: "Our Work — Vybe Creatives",
-      ogDescription: "Every great idea leaves a mark. Our upcoming collection of creative and digital work.",
+      ogDescription: "Something worth seeing is taking shape. Our next collection of creative and digital work is in progress.",
     }),
   component: WorkPage,
 });
@@ -43,16 +45,17 @@ function WorkPage() {
         eyebrow="Our work / Archive"
         title={
           <>
-            Every great idea
+            Something worth seeing
             <br />
-            <span className="text-gradient-brand">leaves a mark.</span>
+            <span className="text-gradient-brand">is taking shape.</span>
           </>
         }
-        copy="This is where our work will take shape. We’re preparing a collection of creative and digital experiences worth sharing."
+        copy="Our next collection of creative and digital work is in progress. Stay tuned."
       />
 
-      <section className="bg-surface-charcoal py-20 text-cream sm:py-28">
-        <div className="shell">
+      <section className="relative overflow-hidden bg-surface-charcoal py-20 text-cream sm:py-28">
+        <AmbientCanvas variant="work" />
+        <div className="shell relative">
           {projects.length > 0 ? (
             <>
               <div
@@ -109,16 +112,16 @@ function WorkPage() {
                   </h2>
                 </Reveal>
                 <p className="mt-6 max-w-lg text-base leading-7 text-cream/65">
-                  We would rather show an honest, intentional archive than invent client names or metrics. As our upcoming brand, web, AI, and mobile engagements launch, each verified case study will live here.
+                  As our brand, website, AI, and mobile engagements go live, each verified project will be documented here.
                 </p>
 
                 <div className="mt-10 grid gap-4 sm:grid-cols-3">
                   {[
                     ["01", "Branding", "Identity systems & guidelines"],
-                    ["02", "Web & UI/UX", "High-craft digital platforms"],
+                    ["02", "Web & UI/UX", "Digital platforms & products"],
                     ["03", "AI & Mobile", "Agents, workflows & apps"],
                   ].map(([num, title, desc]) => (
-                    <div key={num} className="rounded-sm border border-cream/12 bg-background p-5">
+                    <div key={num} className="rounded-sm border border-cream/12 bg-background/85 p-5">
                       <span className="font-mono text-xs text-brand-orange">{num}</span>
                       <h3 className="mt-4 font-display text-lg font-semibold text-cream">{title}</h3>
                       <p className="mt-1.5 text-xs leading-5 text-cream/55">{desc}</p>
@@ -133,20 +136,7 @@ function WorkPage() {
               </div>
 
               <Reveal delay={0.12} className="lg:col-span-6">
-                <div className="overflow-hidden rounded-sm border border-cream/12 bg-surface-graphite p-3">
-                  <img
-                    src={studioVisuals.portfolioTeaser.src}
-                    alt={studioVisuals.portfolioTeaser.alt}
-                    width={studioVisuals.portfolioTeaser.width}
-                    height={studioVisuals.portfolioTeaser.height}
-                    loading="lazy"
-                    className="aspect-[16/11] w-full rounded-sm object-cover opacity-85"
-                  />
-                  <div className="mt-3 flex items-center justify-between px-2 py-1 font-mono text-[11px] text-cream/55">
-                    <span>FUTURE PORTFOLIO ARCHIVE</span>
-                    <span className="text-brand-gold">IN PREPARATION</span>
-                  </div>
-                </div>
+                <VybeBrandSculpture size="lg" />
               </Reveal>
             </div>
           )}

@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { AmbientCanvas } from "@/components/ambient-canvas";
 import { cn } from "@/lib/utils";
 
 export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -51,7 +52,7 @@ export function ButtonLink({ to, children, variant = "orange", className, search
         {...(search ? { search } : {})}
         className={cn(
           "group inline-flex min-h-13 items-center justify-center gap-5 rounded-full px-6 py-3 text-xs font-bold tracking-[0.13em] uppercase transition-colors duration-300 sm:px-7",
-          variant === "orange" && "bg-brand-orange text-ink hover:bg-brand-gold",
+          variant === "orange" && "bg-brand-orange text-ink shadow-[0_12px_30px_-12px_rgba(255,106,0,0.65)] hover:bg-brand-gold",
           variant === "light" && "bg-cream text-ink hover:bg-brand-gold",
           variant === "dark" && "bg-ink text-cream hover:bg-brand-burnt",
           variant === "outline-light" && "border border-cream/25 text-cream hover:border-brand-orange hover:bg-brand-orange hover:text-ink",
@@ -68,8 +69,7 @@ export function ButtonLink({ to, children, variant = "orange", className, search
 export function PageHero({ eyebrow, title, copy }: { eyebrow: string; title: ReactNode; copy: string }) {
   return (
     <section className="relative overflow-hidden border-b border-cream/10 bg-background pb-20 pt-36 sm:pb-28 sm:pt-44">
-      <div className="surface-grid pointer-events-none absolute inset-0 opacity-60" />
-      <div className="brand-glow pointer-events-none absolute -right-40 -top-36 size-[36rem] opacity-55" />
+      <AmbientCanvas variant="grid" />
       <div className="shell relative">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="eyebrow text-brand-gold">{eyebrow}</motion.p>
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">

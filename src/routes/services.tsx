@@ -1,11 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BrainCircuit, Layers, Monitor, Palette, Smartphone } from "lucide-react";
 import { z } from "zod";
 import { CtaSection } from "@/components/cta-section";
 import { PageHero, Reveal, SectionHeading } from "@/components/motion-primitives";
-import { aiSpectrum, services } from "@/lib/content";
+import { ServiceVisual } from "@/components/service-visual";
+import { aiSpectrum, services, type ServiceIconKey } from "@/lib/content";
 import { buildBreadcrumbJsonLd, buildPageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+
+const serviceIconMap: Record<ServiceIconKey, typeof Palette> = {
+  palette: Palette,
+  monitor: Monitor,
+  brain: BrainCircuit,
+  smartphone: Smartphone,
+  layers: Layers,
+};
 
 export const Route = createFileRoute("/services")({
   validateSearch: z.object({ service: z.string().default("branding-identity").catch("branding-identity") }),
@@ -13,11 +22,11 @@ export const Route = createFileRoute("/services")({
     buildPageHead({
       title: "Creative, Web, AI & App Development Services | Vybe Creatives",
       description:
-        "Branding, website design & development, UI/UX product design, AI agents & automation, mobile apps, and digital strategy in BTM Layout, Bengaluru.",
+        "Branding & visual identity, website design & development, AI agents & automation, mobile app development, and UI/UX product design.",
       path: "/services",
-      ogTitle: "Services — Vybe Creatives Bengaluru",
+      ogTitle: "Services — Vybe Creatives",
       ogDescription:
-        "Explore how Vybe Creatives combines branding, websites, UI/UX, AI agents, and mobile app development.",
+        "Explore how Vybe Creatives unites branding, websites, AI agents, mobile apps, and UI/UX product design.",
     }),
   component: ServicesPage,
 });
@@ -37,7 +46,7 @@ function ServicesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumb }} />
       <PageHero
-        eyebrow="Services / Bengaluru Creative Technology Studio"
+        eyebrow="Services / Five core disciplines"
         title={
           <>
             Creative thinking.
@@ -45,10 +54,10 @@ function ServicesPage() {
             <span className="text-gradient-brand">Intelligent execution.</span>
           </>
         }
-        copy="Six focused disciplines designed to take an idea from brand foundation to websites, digital products, AI workflows, and mobile apps."
+        copy="Five focused capabilities designed to take an idea from brand foundation to websites, AI workflows, mobile apps, and digital products."
       />
 
-      <section className="border-b border-cream/10 bg-surface-charcoal py-8 text-cream">
+      <section className="border-b border-cream/10 bg-surface-charcoal py-7 text-cream">
         <div className="shell flex flex-wrap gap-2" role="navigation" aria-label="Jump to service">
           {services.map((item) => {
             const active = selectedId === item.id;
@@ -73,29 +82,32 @@ function ServicesPage() {
 
       <section className="bg-background py-16 text-cream sm:py-24">
         <div className="shell space-y-20 sm:space-y-28">
-          {services.map((service) => {
+          {services.map((service, index) => {
+            const Icon = serviceIconMap[service.icon];
             const related = services.filter((candidate) => service.relatedIds.includes(candidate.id));
+            const reverse = index % 2 === 1;
             return (
               <article
                 key={service.id}
                 id={service.id}
                 className="scroll-mt-28 border-b border-cream/12 pb-20 last:border-b-0 last:pb-0"
               >
-                <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-                  <div className="lg:col-span-7">
+                <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+                  <div className={cn("lg:col-span-7", reverse && "lg:order-2")}>
                     <div className="flex items-center gap-3">
                       <span className="font-mono text-xs text-brand-orange">{service.number}</span>
+                      <Icon className="size-4 text-brand-gold" aria-hidden="true" />
                       <span className="eyebrow text-cream/45">{service.shortTitle}</span>
                     </div>
                     <Reveal className="mt-4">
-                      <h2 className="font-display text-[clamp(2rem,4.2vw,4rem)] font-bold leading-[0.98] tracking-[-0.05em] text-cream">
+                      <h2 className="font-display text-[clamp(2rem,4vw,3.8rem)] font-bold leading-[0.98] tracking-[-0.05em] text-cream">
                         {service.title}
                       </h2>
                     </Reveal>
                     <p className="mt-4 font-display text-xl font-medium text-brand-gold">{service.tagline}</p>
-                    <p className="mt-5 max-w-2xl text-base leading-7 text-cream/70">{service.description}</p>
+                    <p className="mt-4 max-w-2xl text-base leading-7 text-cream/70">{service.description}</p>
 
-                    <div className="mt-8 grid gap-6 border-y border-cream/12 py-6 sm:grid-cols-2">
+                    <div className="mt-7 grid gap-5 border-y border-cream/12 py-5 sm:grid-cols-2">
                       <div>
                         <p className="eyebrow text-cream/45">Problem solved</p>
                         <p className="mt-2 text-sm leading-6 text-cream/65">{service.problemSolved}</p>
@@ -104,18 +116,10 @@ function ServicesPage() {
                         <p className="eyebrow text-cream/45">Best suited for</p>
                         <p className="mt-2 text-sm leading-6 text-cream/65">{service.suitableFor}</p>
                       </div>
-                      <div>
-                        <p className="eyebrow text-cream/45">What to expect</p>
-                        <p className="mt-2 text-sm leading-6 text-cream/65">{service.expectation}</p>
-                      </div>
-                      <div>
-                        <p className="eyebrow text-cream/45">Why it matters</p>
-                        <p className="mt-2 text-sm leading-6 text-cream/65">{service.whyItMatters}</p>
-                      </div>
                     </div>
 
-                    <div className="mt-8">
-                      <p className="eyebrow text-cream/45">Key deliverables</p>
+                    <div className="mt-7">
+                      <p className="eyebrow text-cream/45">Deliverables</p>
                       <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
                         {service.items.map((item) => (
                           <li key={item} className="flex items-center gap-3 text-sm text-cream/75">
@@ -126,7 +130,7 @@ function ServicesPage() {
                       </ul>
                     </div>
 
-                    <div className="mt-10 flex flex-wrap items-center gap-6">
+                    <div className="mt-9 flex flex-wrap items-center gap-6">
                       <Link
                         to="/contact"
                         search={{ service: service.title }}
@@ -147,17 +151,8 @@ function ServicesPage() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5">
-                    <div className="overflow-hidden rounded-sm border border-cream/12 bg-surface-charcoal">
-                      <img
-                        src={service.image}
-                        alt={service.imageAlt}
-                        width={service.imageWidth}
-                        height={service.imageHeight}
-                        loading="lazy"
-                        className="aspect-[4/4.3] w-full object-cover"
-                      />
-                    </div>
+                  <div className={cn("lg:col-span-5", reverse && "lg:order-1")}>
+                    <ServiceVisual serviceId={service.id} />
                   </div>
                 </div>
               </article>

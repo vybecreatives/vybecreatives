@@ -1,220 +1,139 @@
-import solsticeImage from "@/assets/solstice.webp.asset.json";
-import afterlightImage from "@/assets/afterlight.webp.asset.json";
-import paperStudyImage from "@/assets/paper-study.webp.asset.json";
-import formatDigitalImage from "@/assets/format-digital.webp.asset.json";
-import commonGroundImage from "@/assets/common-ground.webp.asset.json";
-import monolineImage from "@/assets/monoline.webp.asset.json";
+export type ServiceIconKey = "palette" | "monitor" | "brain" | "smartphone" | "layers";
 
 export type Service = {
   id: string;
   number: string;
+  icon: ServiceIconKey;
   title: string;
   shortTitle: string;
   tagline: string;
   description: string;
   problemSolved: string;
   suitableFor: string;
-  expectation: string;
-  whyItMatters: string;
   items: string[];
   relatedIds: string[];
-  image: string;
-  imageWidth: number;
-  imageHeight: number;
-  imageAlt: string;
 };
 
 export const services: Service[] = [
   {
     id: "branding-identity",
     number: "01",
-    title: "Branding & Brand Identity",
+    icon: "palette",
+    title: "Branding & Visual Identity",
     shortTitle: "Branding",
-    tagline: "Identities built for recognition, not just decoration.",
+    tagline: "Distinctive identities built for recognition.",
     description:
-      "Branding is more than a logo—it is the visual and verbal system that makes your business recognisable across every screen, deck, and customer touchpoint.",
+      "We shape the strategy, mark, typography, and colour system that make your brand unmistakable across every touchpoint.",
     problemSolved:
-      "Solves fragmented visuals, forgettable positioning, and inconsistent presentation when a growing business outgrows its early look.",
+      "Replaces fragmented visuals and forgettable positioning with a cohesive identity system.",
     suitableFor:
-      "Founders launching a new venture, growing teams rebranding for a sharper market position, and digital products needing a cohesive identity.",
-    expectation:
-      "Clear positioning, a distinctive mark, a practical colour and typography system, and guidelines your team can actually use.",
-    whyItMatters:
-      "A coherent identity reduces friction in every conversation—making your website, product, and outreach feel unmistakably yours.",
+      "Founders launching a new venture or growing teams ready for a sharper market presence.",
     items: [
-      "Brand Discovery & Positioning",
       "Brand Strategy",
-      "Naming & Messaging",
+      "Brand Positioning",
       "Logo Design",
-      "Visual Identity Systems",
-      "Colour & Typography Systems",
+      "Visual Identity",
+      "Typography & Colour Systems",
       "Brand Guidelines",
-      "Brand Applications & Direction",
+      "Creative Direction",
     ],
     relatedIds: ["website-design-development", "ui-ux-product-design"],
-    image: monolineImage.url,
-    imageWidth: 1280,
-    imageHeight: 1600,
-    imageAlt: "Geometric embossed forms with an orange foil curve representing precision brand identity",
   },
   {
     id: "website-design-development",
     number: "02",
+    icon: "monitor",
     title: "Website Design & Development",
     shortTitle: "Websites",
-    tagline: "Fast, intentional websites engineered to convert.",
+    tagline: "Fast, conversion-focused websites built to stand apart.",
     description:
-      "We combine UX planning, bespoke visual design, and clean frontend engineering so your website loads fast, ranks cleanly, and turns visitors into real enquiries.",
+      "We unite strategy, UI/UX, and frontend engineering to build responsive websites with strong technical SEO and smooth motion.",
     problemSolved:
-      "Replaces slow, generic template sites with a purpose-built web presence that communicates value within seconds.",
+      "Eliminates slow, template-bound sites that fail to communicate value or convert visitors.",
     suitableFor:
-      "Startups, service businesses, and established brands in Bengaluru and beyond upgrading their flagship web presence.",
-    expectation:
-      "Responsive architecture across mobile and desktop, technical SEO foundations, clean motion, and maintainable code.",
-    whyItMatters:
-      "Your website is often the first proof of your quality—usability, speed, and clarity directly shape whether a visitor reaches out.",
+      "Businesses and startups seeking a high-craft flagship website or custom interactive launch.",
     items: [
-      "Website Strategy & Architecture",
-      "UX Planning & UI Design",
-      "Responsive Web Development",
-      "Landing Pages & Business Websites",
-      "Corporate & Custom Interactive Sites",
-      "CMS Integration",
-      "Performance Optimisation",
-      "Technical SEO Foundations",
+      "Website Strategy",
+      "UI/UX Design",
+      "Website Development",
+      "Business Websites",
+      "Landing Pages",
+      "Custom Interactive Websites",
+      "Responsive Development",
+      "Website Optimisation",
     ],
-    relatedIds: ["branding-identity", "digital-strategy-growth"],
-    image: formatDigitalImage.url,
-    imageWidth: 1600,
-    imageHeight: 1280,
-    imageAlt: "Dark desktop and mobile screens displaying orange and warm ivory web interfaces",
-  },
-  {
-    id: "ui-ux-product-design",
-    number: "03",
-    title: "UI/UX & Digital Product Design",
-    shortTitle: "UI/UX Design",
-    tagline: "Interfaces people understand on the first click.",
-    description:
-      "From information architecture to interactive prototypes and scalable design systems, we shape digital products that feel effortless to navigate.",
-    problemSolved:
-      "Eliminates confusing user flows, cluttered dashboards, and inconsistent UI components that slow down adoption and engineering.",
-    suitableFor:
-      "Product teams, SaaS founders, and businesses building web platforms, internal tools, or customer portals.",
-    expectation:
-      "Structured user journeys, testable wireframes, high-craft interface screens, and reusable component systems ready for development.",
-    whyItMatters:
-      "Intuitive product design lowers onboarding friction, builds user trust, and keeps engineering teams shipping consistently.",
-    items: [
-      "User Research & Discovery",
-      "Information Architecture",
-      "User Journeys & Flows",
-      "Wireframes & Interactive Prototypes",
-      "Interface Design",
-      "Design Systems",
-      "Responsive Product Design",
-      "Usability Refinement",
-    ],
-    relatedIds: ["website-design-development", "mobile-app-development"],
-    image: paperStudyImage.url,
-    imageWidth: 1600,
-    imageHeight: 1280,
-    imageAlt: "Modular geometric grid study in orange and ivory on dark charcoal",
+    relatedIds: ["branding-identity", "ai-agents-automation"],
   },
   {
     id: "ai-agents-automation",
-    number: "04",
-    title: "AI Agents & Intelligent Automation",
+    number: "03",
+    icon: "brain",
+    title: "AI Agents & Automation",
     shortTitle: "AI & Automation",
-    tagline: "Practical AI systems built around real business workflows.",
+    tagline: "Intelligent workflows that remove repetitive work.",
     description:
-      "We design and integrate custom AI assistants, lead-qualification agents, and connected workflow automations that remove repetitive manual work.",
+      "We design custom AI assistants, lead qualification agents, and connected workflow automations integrated with your business tools.",
     problemSolved:
-      "Addresses slow enquiry responses, scattered knowledge, and repetitive operational handoffs across forms, CRMs, and support channels.",
+      "Solves slow enquiry handling, scattered knowledge, and manual operational bottlenecks.",
     suitableFor:
-      "Growing businesses, service teams, and startups ready to automate customer responses, lead routing, or internal knowledge retrieval.",
-    expectation:
-      "Clear scoping around supported tools and APIs, transparent behaviour boundaries, and reliable workflows your team can trust.",
-    whyItMatters:
-      "When AI is wired into real workflows rather than bolted on as a gimmick, teams respond faster and focus on higher-value work.",
+      "Teams ready to automate customer support, lead routing, and internal productivity.",
     items: [
       "Custom AI Agents",
-      "Website AI Assistants",
-      "Lead Qualification Agents",
+      "AI Assistants",
       "AI-Powered Customer Support",
-      "Knowledge-Based AI Assistants",
-      "WhatsApp & Channel Automation (where supported)",
-      "CRM & Business Tool Integrations",
-      "Internal Productivity Workflows",
+      "Lead Qualification Automation",
+      "Workflow Automation",
+      "Business Process Automation",
+      "AI Integrations",
     ],
     relatedIds: ["website-design-development", "mobile-app-development"],
-    image: afterlightImage.url,
-    imageWidth: 1280,
-    imageHeight: 1600,
-    imageAlt: "Flowing amber and chrome light form against deep black representing intelligent systems",
   },
   {
     id: "mobile-app-development",
-    number: "05",
+    number: "04",
+    icon: "smartphone",
     title: "Mobile App Development",
     shortTitle: "Mobile Apps",
-    tagline: "From early product concept to a usable mobile experience.",
+    tagline: "From product concept to a dependable mobile app.",
     description:
-      "We take mobile product ideas through discovery, UX/UI design, application engineering, backend integration, and store-ready deployment support.",
+      "We take mobile products through strategy, UX/UI, Android and iOS development, backend integration, testing, and deployment.",
     problemSolved:
-      "Bridges the gap between a rough app idea and a cohesive, tested product with reliable authentication, APIs, and notifications.",
+      "Turns early app ideas into cohesive, reliable mobile products ready for real users.",
     suitableFor:
-      "Founders validating a mobile-first product and businesses extending their digital service onto Android and iOS devices.",
-    expectation:
-      "Structured product scoping, intuitive mobile UX, clean API and backend integration, thorough testing, and launch support.",
-    whyItMatters:
-      "Mobile users judge a product within seconds—thoughtful interaction design and dependable engineering determine whether they stay.",
+      "Founders building a mobile-first product or businesses extending services to Android and iOS.",
     items: [
-      "Mobile App Strategy & Discovery",
-      "Mobile UI/UX Design",
-      "Android Application Development",
-      "iOS Application Development",
-      "Cross-Platform Architecture (where suited)",
+      "Mobile App Strategy",
+      "UI/UX Design",
+      "Android Development",
+      "iOS Development",
+      "Cross-Platform Development (where supported)",
       "API & Backend Integration",
-      "Authentication & Notifications",
-      "Testing, Deployment & Post-Launch Support",
+      "App Testing & Deployment",
     ],
     relatedIds: ["ui-ux-product-design", "ai-agents-automation"],
-    image: solsticeImage.url,
-    imageWidth: 1280,
-    imageHeight: 1600,
-    imageAlt: "Sculptural orange and ivory forms on dark stone representing tactile product craft",
   },
   {
-    id: "digital-strategy-growth",
-    number: "06",
-    title: "Digital Strategy & Growth",
-    shortTitle: "Digital Strategy",
-    tagline: "Clearer architecture, stronger search visibility, better conversion.",
+    id: "ui-ux-product-design",
+    number: "05",
+    icon: "layers",
+    title: "UI/UX & Digital Product Design",
+    shortTitle: "UI/UX Design",
+    tagline: "Intuitive product experiences shaped with clarity.",
     description:
-      "Focused strategy for how your brand is found, understood, and acted upon online—grounded in technical SEO, messaging clarity, and conversion UX.",
+      "We craft user journeys, wireframes, interactive prototypes, and scalable design systems that make complex products effortless.",
     problemSolved:
-      "Fixes unclear value propositions, weak search structure, and landing pages that attract traffic without generating enquiries.",
+      "Fixes confusing user flows and inconsistent interfaces that slow down adoption.",
     suitableFor:
-      "Businesses preparing a new launch, restructuring their web presence, or building local search visibility in Bengaluru.",
-    expectation:
-      "Actionable site architecture, search-friendly page structure, sharper conversion copy, and clean analytics instrumentation.",
-    whyItMatters:
-      "Design and engineering perform best when guided by clear search intent, honest messaging, and measurable user journeys.",
+      "Product teams, SaaS platforms, and businesses building customer portals or web apps.",
     items: [
-      "Digital Presence Strategy",
-      "Technical SEO Foundations",
-      "Search-Friendly Site Architecture",
-      "Landing Page Strategy",
-      "Conversion Optimisation",
-      "Content Structure & Messaging",
-      "Analytics & Performance Insights",
+      "User Journeys",
+      "Wireframes",
+      "Prototyping",
+      "Interface Design",
+      "Design Systems",
+      "Digital Product Experiences",
     ],
-    relatedIds: ["website-design-development", "branding-identity"],
-    image: commonGroundImage.url,
-    imageWidth: 1280,
-    imageHeight: 1600,
-    imageAlt: "Architectural orange arches and reflective sphere representing strategic clarity",
+    relatedIds: ["website-design-development", "mobile-app-development"],
   },
 ];
 
@@ -222,22 +141,22 @@ export const aiSpectrum = [
   {
     type: "Simple Chatbot",
     role: "Rule-based Q&A",
-    summary: "Follows predefined scripts and decision trees for predictable, repetitive questions.",
+    summary: "Follows predefined scripts for predictable, repetitive questions.",
   },
   {
     type: "AI Assistant",
-    role: "Knowledge-grounded help",
-    summary: "Answers nuanced customer or internal questions using your curated documents and context.",
+    role: "Knowledge-grounded",
+    summary: "Answers nuanced questions using your curated documents and context.",
   },
   {
     type: "Autonomous Agent",
     role: "Goal-driven actions",
-    summary: "Qualifies leads, gathers structured details, and triggers supported tool actions within clear guardrails.",
+    summary: "Qualifies leads and triggers supported tool actions within clear guardrails.",
   },
   {
     type: "Automated Workflow",
     role: "Connected operations",
-    summary: "Moves data reliably between forms, CRMs, notifications, and internal tools without manual copy-pasting.",
+    summary: "Moves data reliably between forms, CRMs, and notifications without manual work.",
   },
 ] as const;
 
@@ -246,29 +165,29 @@ export const capabilitiesMatrix = [
     number: "01",
     from: "From brand identity",
     to: "to a complete digital presence",
-    description: "Positioning, visual language, and a high-speed website designed as one unified system.",
+    description: "Strategy, visual language, and a fast website built as one cohesive system.",
     serviceId: "branding-identity",
   },
   {
     number: "02",
     from: "From repetitive tasks",
     to: "to intelligent AI workflows",
-    description: "Custom AI assistants, lead qualification, and connected automations built around how your team works.",
+    description: "Custom AI assistants, lead qualification, and connected business automations.",
     serviceId: "ai-agents-automation",
   },
   {
     number: "03",
     from: "From an app concept",
     to: "to a functional mobile product",
-    description: "Discovery, UI/UX flows, backend integration, and mobile engineering shaped for everyday use.",
+    description: "UX flows, backend integration, and mobile engineering shaped for daily use.",
     serviceId: "mobile-app-development",
   },
   {
     number: "04",
-    from: "From a website idea",
-    to: "to a conversion-ready experience",
-    description: "Clear information architecture, responsive craft, and technical SEO foundations built for growth.",
-    serviceId: "website-design-development",
+    from: "From a product idea",
+    to: "to an intuitive interface system",
+    description: "Wireframes, interactive prototypes, and design systems built for scale.",
+    serviceId: "ui-ux-product-design",
   },
 ] as const;
 
@@ -276,100 +195,77 @@ export const differentiators = [
   {
     number: "01",
     title: "Creativity backed by strategy",
-    text: "Every visual and interactive choice starts with what your business needs to communicate.",
+    text: "Every visual and technical choice starts with what your business needs to achieve.",
   },
   {
     number: "02",
-    title: "Design that serves a purpose",
-    text: "We craft interfaces and identities that clarify your message rather than adding visual noise.",
+    title: "Design with purpose",
+    text: "Interfaces and identities crafted to communicate clearly, not decorate.",
   },
   {
     number: "03",
-    title: "Technology that solves real problems",
-    text: "From fast web architecture to practical AI workflows, we build systems that hold up in daily use.",
+    title: "Practical technology",
+    text: "Fast web engineering, mobile apps, and AI workflows built for real-world reliability.",
   },
   {
     number: "04",
-    title: "One connected approach",
-    text: "Brand, UX, web, mobile, and automation work together under one studio roof—no fragmented handoffs.",
+    title: "One connected studio",
+    text: "Brand, UX, code, and automation under one roof—zero fragmented handoffs.",
   },
   {
     number: "05",
-    title: "Attention to detail",
-    text: "Typography, spacing, responsiveness, accessibility, and motion are refined down to the smallest interaction.",
+    title: "Obsessive detail",
+    text: "Typography, motion, accessibility, and responsiveness refined down to every pixel.",
   },
   {
     number: "06",
     title: "Collaborative execution",
-    text: "Direct, transparent communication from early discovery through launch and post-launch evolution.",
+    text: "Direct, transparent partnership from initial discovery through launch.",
   },
 ] as const;
+
+export type ProcessIconKey = "search" | "compass" | "pen" | "code" | "rocket";
 
 export const processSteps = [
   {
     number: "01",
+    icon: "search" as ProcessIconKey,
     title: "Discover",
-    summary: "Understand the business, audience, objectives, existing challenges, and project requirements.",
-    activities: [
-      "Initial conversation",
-      "Project discovery",
-      "Business & audience understanding",
-      "Requirement gathering",
-      "Initial research",
-    ],
-    output: "A shared understanding of the project and its goals.",
+    summary: "Understand your business, audience, challenges, and core objectives.",
+    activities: ["Initial conversation", "Business & audience research", "Requirement gathering"],
+    output: "Shared clarity on project goals.",
   },
   {
     number: "02",
+    icon: "compass" as ProcessIconKey,
     title: "Define",
-    summary: "Turn discovery insights into a practical project direction, scope, and architecture.",
-    activities: [
-      "Strategy & positioning",
-      "Scope definition",
-      "Information architecture",
-      "Feature planning",
-      "Creative direction & roadmap",
-    ],
-    output: "An agreed direction and project scope.",
+    summary: "Turn discovery insights into a clear scope, architecture, and direction.",
+    activities: ["Strategy & positioning", "Information architecture", "Scope & roadmap"],
+    output: "Agreed direction and project scope.",
   },
   {
     number: "03",
+    icon: "pen" as ProcessIconKey,
     title: "Design",
-    summary: "Build the visual identity, interface language, and interactive experience direction.",
-    activities: [
-      "Wireframes",
-      "Visual concepts",
-      "UI/UX design",
-      "Brand & design systems",
-      "Interactive prototypes & refinement",
-    ],
-    output: "An approved design direction.",
+    summary: "Craft the visual identity, wireframes, prototypes, and interface system.",
+    activities: ["Wireframes & flows", "Visual & UI/UX design", "Interactive prototypes"],
+    output: "Approved design direction.",
   },
   {
     number: "04",
+    icon: "code" as ProcessIconKey,
     title: "Develop",
-    summary: "Turn the approved direction into a fast, responsive, and dependable working solution.",
-    activities: [
-      "Frontend development",
-      "Backend & API integrations",
-      "AI & workflow automation",
-      "Responsive implementation",
-      "Motion, performance & testing",
-    ],
-    output: "A functional solution ready for review.",
+    summary: "Engineer the frontend, backend, AI workflows, and motion with rigour.",
+    activities: ["Frontend & backend build", "AI & API integrations", "Performance & QA"],
+    output: "Functional solution ready for review.",
   },
   {
     number: "05",
-    title: "Deliver & Evolve",
-    summary: "Prepare for a clean launch, handover, and thoughtful future improvements.",
-    activities: [
-      "Quality assurance",
-      "Final refinements",
-      "Production deployment",
-      "Handover & documentation",
-      "Post-launch support & enhancements",
-    ],
-    output: "A completed project ready for real-world use.",
+    icon: "rocket" as ProcessIconKey,
+    title: "Deliver",
+    summary: "Launch cleanly, hand over documentation, and support future evolution.",
+    activities: ["Final QA & deployment", "Handover & training", "Post-launch refinements"],
+    output: "Production-ready launch.",
   },
 ] as const;
 
@@ -382,10 +278,10 @@ export const aboutBeliefs = [
 ] as const;
 
 export const approachPillars = [
-  { number: "01", title: "Think", text: "Clarify the problem, audience, and strategic direction before touching pixels or code." },
-  { number: "02", title: "Create", text: "Shape a distinctive visual identity, narrative, and interface system built for recognition." },
-  { number: "03", title: "Build", text: "Engineer fast websites, mobile products, and practical AI workflows with clean craft." },
-  { number: "04", title: "Evolve", text: "Refine, measure, and expand your digital capabilities as your business grows." },
+  { number: "01", title: "Think", text: "Clarify the problem and direction before touching pixels or code." },
+  { number: "02", title: "Create", text: "Shape a distinctive identity and interface system built for recognition." },
+  { number: "03", title: "Build", text: "Engineer fast websites, mobile apps, and practical AI workflows." },
+  { number: "04", title: "Evolve", text: "Refine and expand your digital capabilities as you grow." },
 ] as const;
 
 export const audienceGroups = [
@@ -397,34 +293,13 @@ export const audienceGroups = [
   "Organisations building digital products",
 ] as const;
 
-export const studioVisuals = {
-  heroShowcase: {
-    src: afterlightImage.url,
-    width: 1280,
-    height: 1600,
-    alt: "Sculptural amber and chrome light ribbon against deep black",
-  },
-  perspectiveShowcase: {
-    src: commonGroundImage.url,
-    width: 1280,
-    height: 1600,
-    alt: "Warm architectural orange arches and reflective sphere in directional light",
-  },
-  portfolioTeaser: {
-    src: formatDigitalImage.url,
-    width: 1600,
-    height: 1280,
-    alt: "Editorial dark and orange digital product layouts on desktop and mobile",
-  },
-} as const;
-
 export const projectCategories = [
   "All",
   "Branding",
   "Websites",
-  "UI/UX Design",
   "AI & Automation",
   "Mobile Apps",
+  "UI/UX Design",
 ] as const;
 
 export type Project = {

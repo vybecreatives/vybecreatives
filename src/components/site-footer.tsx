@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/brand";
 import { services } from "@/lib/content";
 import { STUDIO_INFO } from "@/lib/seo";
@@ -16,14 +16,10 @@ export function SiteFooter() {
             <p className="mt-8 max-w-md font-display text-2xl font-medium leading-tight tracking-[-0.035em] text-cream/90">
               Good ideas. Bold creativity. Technology that moves things forward.
             </p>
-            <div className="mt-8 space-y-3 text-sm text-cream/60">
-              <p className="flex items-center gap-2">
-                <MapPin className="size-4 shrink-0 text-brand-orange" aria-hidden="true" />
-                <span>{STUDIO_INFO.locationLabel}</span>
-              </p>
+            <div className="mt-8">
               <a
                 href={`mailto:${STUDIO_INFO.email}`}
-                className="group inline-flex items-center gap-2 text-cream/70 transition-colors hover:text-brand-gold"
+                className="group inline-flex items-center gap-2 text-sm text-cream/70 transition-colors hover:text-brand-gold"
               >
                 {STUDIO_INFO.email}
                 <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -78,7 +74,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-16 flex flex-col gap-3 border-t border-cream/10 pt-6 text-[10px] font-medium tracking-[0.12em] text-cream/40 uppercase sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Vybe Creatives. All rights reserved.</p>
-          <p>Creative Technology Studio · BTM Layout, Bengaluru</p>
+          <p>Creative Technology Studio</p>
         </div>
       </div>
     </footer>

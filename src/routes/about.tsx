@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BrandIcon } from "@/components/brand";
+import { AmbientCanvas } from "@/components/ambient-canvas";
 import { CtaSection } from "@/components/cta-section";
 import { ButtonLink, PageHero, Reveal, SectionHeading } from "@/components/motion-primitives";
+import { VybeBrandSculpture } from "@/components/vybe-brand-sculpture";
 import { WhySection } from "@/components/why-section";
 import { aboutBeliefs, approachPillars, audienceGroups, services } from "@/lib/content";
 import { buildBreadcrumbJsonLd, buildPageHead } from "@/lib/seo";
@@ -11,11 +12,11 @@ export const Route = createFileRoute("/about")({
     buildPageHead({
       title: "About Vybe Creatives | Creative Studio in Bengaluru",
       description:
-        "Vybe Creatives is a creative technology studio in BTM Layout, Bengaluru uniting brand identity, web engineering, UI/UX, AI agents, and mobile apps.",
+        "Vybe Creatives is a creative technology studio uniting brand identity, web engineering, UI/UX, AI agents, and mobile apps.",
       path: "/about",
       ogTitle: "About Vybe Creatives — Different Thinking. Distinctive Outcomes.",
       ogDescription:
-        "Discover the philosophy, principles, and connected approach behind Vybe Creatives in Bengaluru.",
+        "Discover the philosophy, principles, and connected approach behind Vybe Creatives.",
     }),
   component: AboutPage,
 });
@@ -32,7 +33,7 @@ function AboutPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumb }} />
       <PageHero
-        eyebrow="About Vybe / BTM Layout, Bengaluru"
+        eyebrow="About Vybe / Creative technology studio"
         title={
           <>
             Different thinking.
@@ -40,30 +41,30 @@ function AboutPage() {
             <span className="text-gradient-brand">Distinctive outcomes.</span>
           </>
         }
-        copy="Vybe Creatives exists at the intersection of creativity, design, and technology—helping ambitious businesses build brands and digital systems that stand apart."
+        copy="Vybe Creatives exists at the intersection of creativity, design, and technology."
       />
 
-      <section className="bg-surface-charcoal py-24 text-cream sm:py-32">
-        <div className="shell grid gap-14 lg:grid-cols-12 lg:items-center">
+      <section className="relative overflow-hidden bg-surface-charcoal py-24 text-cream sm:py-32">
+        <AmbientCanvas variant="subtle" />
+        <div className="shell relative grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="eyebrow text-brand-gold">( The meaning of Vybe )</p>
             <Reveal className="mt-6">
               <h2 className="font-display text-[clamp(2.2rem,4.4vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-cream">
-                Inspired by the feeling a brand leaves behind.
+                Inspired by the energy a brand creates.
               </h2>
             </Reveal>
             <div className="mt-10 grid gap-6 border-t border-cream/15 pt-8 sm:grid-cols-2">
               <p className="text-base leading-7 text-cream/70">
-                Vybe is our take on <span className="text-cream font-medium">vibe</span>—the energy, clarity, and emotion people associate with a brand or digital product from the very first interaction.
+                Vybe is a fresh take on <span className="font-medium text-cream">vibe</span>—the emotion, clarity, and identity people experience from the very first interaction.
               </p>
               <p className="text-base leading-7 text-cream/60">
-                From our studio in BTM Layout, Bengaluru, we pair sharp visual taste with practical engineering so ideas don’t stay stuck in slide decks—they launch, perform, and scale.
+                We combine visual craft with practical engineering so ideas don’t stay in slide decks—they launch, perform, and evolve.
               </p>
             </div>
           </div>
-          <div className="relative flex min-h-80 items-center justify-center overflow-hidden rounded-sm border border-cream/12 bg-background lg:col-span-5">
-            <div className="brand-glow absolute size-[28rem] opacity-55" />
-            <BrandIcon className="relative w-60 max-w-[70%]" />
+          <div className="lg:col-span-5">
+            <VybeBrandSculpture size="lg" />
           </div>
         </div>
       </section>
@@ -87,7 +88,7 @@ function AboutPage() {
       <section className="border-t border-cream/10 bg-surface-graphite py-24 text-cream sm:py-32">
         <div className="shell">
           <SectionHeading
-            eyebrow="( Our connected approach )"
+            eyebrow="( Our approach )"
             title={
               <>
                 Think. Create.
@@ -95,14 +96,14 @@ function AboutPage() {
                 <span className="text-gradient-brand">Build. Evolve.</span>
               </>
             }
-            copy="Brand strategy, interface design, software engineering, and AI automation belong in the same conversation."
+            copy="Brand strategy, interface design, engineering, and AI automation belong in the same conversation."
           />
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {approachPillars.map((pillar, index) => (
               <Reveal
                 key={pillar.number}
                 delay={index * 0.06}
-                className="rounded-sm border border-cream/12 bg-background p-7"
+                className="rounded-sm border border-cream/12 bg-background p-7 transition-colors hover:border-brand-orange/45"
               >
                 <span className="font-mono text-xs text-brand-orange">{pillar.number}</span>
                 <h3 className="mt-6 font-display text-2xl font-semibold tracking-[-0.04em] text-cream">{pillar.title}</h3>
@@ -118,9 +119,9 @@ function AboutPage() {
       <section className="border-t border-cream/10 bg-background py-24 text-cream sm:py-32">
         <div className="shell grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="eyebrow text-brand-gold">( What we work on )</p>
+            <p className="eyebrow text-brand-gold">( What we build )</p>
             <h2 className="mt-6 font-display text-3xl font-semibold tracking-[-0.045em] text-cream sm:text-4xl">
-              Core studio capabilities.
+              Five core capabilities.
             </h2>
             <ul className="mt-8 divide-y divide-cream/12 border-y border-cream/12">
               {services.map((service) => (
@@ -132,9 +133,9 @@ function AboutPage() {
             </ul>
           </div>
           <div className="lg:col-span-6">
-            <p className="eyebrow text-brand-gold">( Who we work with )</p>
+            <p className="eyebrow text-brand-gold">( Who we collaborate with )</p>
             <h2 className="mt-6 font-display text-3xl font-semibold tracking-[-0.045em] text-cream sm:text-4xl">
-              Built for teams moving forward.
+              Teams moving forward.
             </h2>
             <ul className="mt-8 divide-y divide-cream/12 border-y border-cream/12">
               {audienceGroups.map((group) => (
