@@ -9,9 +9,8 @@ const navItems = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Services", to: "/services" },
-  { label: "Our Work", to: "/work" },
   { label: "Process", to: "/process" },
-  { label: "Contact", to: "/contact" },
+  { label: "Our Work", to: "/work" },
 ] as const;
 
 export function SiteHeader() {
@@ -52,7 +51,7 @@ export function SiteHeader() {
             })}
           </nav>
           <Link to="/contact" className="group hidden min-h-11 items-center gap-3 rounded-full bg-brand-orange px-5 text-[11px] font-bold tracking-[0.12em] text-ink uppercase transition-colors hover:bg-brand-gold lg:inline-flex">
-            Let's talk <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            Let’s Talk <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </Link>
           <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close navigation menu" : "Open navigation menu"} className="relative z-50 flex size-11 items-center justify-center rounded-full border border-cream/20 text-cream lg:hidden">
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -72,7 +71,12 @@ export function SiteHeader() {
                 </motion.div>
               ))}
             </nav>
-            <a href="mailto:teamvybecreatives@gmail.com" className="relative mt-8 text-sm text-cream/55">teamvybecreatives@gmail.com</a>
+            <div className="relative mt-8 flex flex-col gap-4 border-t border-cream/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <Link to="/contact" onClick={() => setOpen(false)} className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand-orange px-6 text-xs font-bold tracking-[0.12em] text-ink uppercase">
+                Let’s Talk <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+              <a href="mailto:teamvybecreatives@gmail.com" className="text-sm text-cream/60 hover:text-brand-gold">teamvybecreatives@gmail.com</a>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>

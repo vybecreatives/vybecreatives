@@ -23,13 +23,13 @@ export function SectionHeading({ eyebrow, title, copy, light = false, className 
   return (
     <div className={cn("grid gap-8 lg:grid-cols-12 lg:gap-6", className)}>
       <div className="lg:col-span-3">
-        <p className={cn("eyebrow", light ? "text-cream/60" : "text-ink/55")}>{eyebrow}</p>
+        <p className={cn("eyebrow", light ? "text-cream/65" : "text-brand-gold")}>{eyebrow}</p>
       </div>
       <div className="lg:col-span-9">
         <Reveal>
-          <h2 className={cn("display-section max-w-5xl", light ? "text-cream" : "text-ink")}>{title}</h2>
+          <h2 className="display-section max-w-5xl text-cream">{title}</h2>
         </Reveal>
-        {copy ? <p className={cn("mt-8 max-w-xl text-base leading-7 sm:text-lg", light ? "text-cream/60" : "text-ink/60")}>{copy}</p> : null}
+        {copy ? <p className="mt-8 max-w-xl text-base leading-7 text-cream/65 sm:text-lg">{copy}</p> : null}
       </div>
     </div>
   );
@@ -67,20 +67,21 @@ export function ButtonLink({ to, children, variant = "orange", className, search
 
 export function PageHero({ eyebrow, title, copy }: { eyebrow: string; title: ReactNode; copy: string }) {
   return (
-    <section className="relative overflow-hidden border-b border-cream/10 pb-20 pt-40 sm:pb-28 sm:pt-48">
-      <div className="brand-glow pointer-events-none absolute -right-40 -top-40 size-[38rem] opacity-40" />
+    <section className="relative overflow-hidden border-b border-cream/10 bg-background pb-20 pt-36 sm:pb-28 sm:pt-44">
+      <div className="surface-grid pointer-events-none absolute inset-0 opacity-60" />
+      <div className="brand-glow pointer-events-none absolute -right-40 -top-36 size-[36rem] opacity-55" />
       <div className="shell relative">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="eyebrow text-brand-gold">{eyebrow}</motion.p>
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
           <motion.h1
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 42 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             className="display-page max-w-6xl text-cream lg:col-span-9"
           >
             {title}
           </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="max-w-md text-base leading-7 text-cream/60 lg:col-span-3">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} className="max-w-md text-base leading-7 text-cream/65 lg:col-span-3">
             {copy}
           </motion.p>
         </div>

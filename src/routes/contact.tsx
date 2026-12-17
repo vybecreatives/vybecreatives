@@ -1,40 +1,93 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { z } from "zod";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PageHero } from "@/components/motion-primitives";
 import { services } from "@/lib/content";
+import { buildBreadcrumbJsonLd, buildPageHead, STUDIO_INFO } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: z.object({ service: z.string().default("").catch("") }),
-  head: () => ({ meta: [
-    { title: "Start a Project — Vybe Creatives" },
-    { name: "description", content: "Tell Vybe Creatives about your next brand, design, content, website, or campaign project." },
-    { property: "og:title", content: "Your Next Big Idea Starts Here — Vybe Creatives" },
-    { property: "og:description", content: "Have a vision in mind? Let’s turn it into something extraordinary." },
-  ] }),
+  head: () =>
+    buildPageHead({
+      title: "Contact Vybe Creatives | BTM Layout, Bangalore",
+      description:
+        "Start a conversation with Vybe Creatives in BTM Layout, Bengaluru about brand identity, website development, UI/UX, AI agents, or mobile app projects.",
+      path: "/contact",
+      ogTitle: "Let’s Make Something Meaningful — Vybe Creatives",
+      ogDescription:
+        "Tell Vybe Creatives what you’re building. Creative technology studio in BTM Layout, Bengaluru.",
+    }),
   component: ContactPage,
 });
 
 function ContactPage() {
   const { service } = Route.useSearch();
   const initialService = services.some((item) => item.title === service) ? service : "";
+
+  const breadcrumb = JSON.stringify(
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Contact", path: "/contact" },
+    ]),
+  );
+
   return (
     <>
-      <PageHero eyebrow="Contact / Start a conversation" title={<>Your next big idea<br /><span className="text-gradient-brand">starts here.</span></>} copy="Have a vision in mind? Tell us what you’re imagining, changing, or building. Let’s give it a direction." />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumb }} />
+      <PageHero
+        eyebrow="Let’s talk / BTM Layout, Bengaluru"
+        title={
+          <>
+            Let’s make something
+            <br />
+            <span className="text-gradient-brand">meaningful.</span>
+          </>
+        }
+        copy="Have a website in mind, a brand to build, an app to create, or a process you want to make smarter? Tell us what you’re thinking."
+      />
+
       <section className="bg-background py-20 text-cream sm:py-28">
-        <div className="shell grid gap-20 lg:grid-cols-12">
+        <div className="shell grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="eyebrow text-brand-gold">( Let’s talk )</p>
-            <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.05em]">Bring the brief.<br />Or just the idea.</h2>
-            <p className="mt-6 max-w-sm text-sm leading-7 text-cream/55">A few details are enough to begin. Share as much as you know and leave the rest open for conversation.</p>
-            <div className="mt-12 border-t border-cream/15 pt-7">
-              <Mail className="size-5 text-brand-orange" aria-hidden="true" />
-              <p className="mt-4 text-[10px] font-semibold tracking-[0.12em] text-cream/40 uppercase">Email us directly</p>
-              <a href="mailto:teamvybecreatives@gmail.com" className="group mt-2 inline-flex items-center gap-2 break-all text-sm text-cream/75 hover:text-brand-gold">teamvybecreatives@gmail.com <ArrowUpRight className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
+            <p className="eyebrow text-brand-gold">( Start a conversation )</p>
+            <h2 className="mt-6 font-display text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-cream sm:text-4xl">
+              Bring the brief.
+              <br />
+              Or just the idea.
+            </h2>
+            <p className="mt-5 max-w-sm text-sm leading-7 text-cream/60">
+              Share what you know today—even a rough outline is enough to start a productive conversation.
+            </p>
+
+            <div className="mt-10 space-y-6 border-t border-cream/15 pt-7">
+              <div>
+                <div className="flex items-center gap-2 text-brand-orange">
+                  <Mail className="size-4" aria-hidden="true" />
+                  <p className="text-[10px] font-semibold tracking-[0.12em] text-cream/45 uppercase">Prefer email? Write to us</p>
+                </div>
+                <a
+                  href={`mailto:${STUDIO_INFO.email}`}
+                  className="group mt-2 inline-flex items-center gap-2 break-all text-sm font-medium text-cream/80 transition-colors hover:text-brand-gold"
+                >
+                  {STUDIO_INFO.email}
+                  <ArrowUpRight className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-2 text-brand-orange">
+                  <MapPin className="size-4" aria-hidden="true" />
+                  <p className="text-[10px] font-semibold tracking-[0.12em] text-cream/45 uppercase">Studio location</p>
+                </div>
+                <p className="mt-2 text-sm text-cream/70">{STUDIO_INFO.locationLabel}</p>
+              </div>
             </div>
           </div>
-          <div className="relative lg:col-span-8"><EnquiryForm initialService={initialService} /></div>
+
+          <div className="relative rounded-sm border border-cream/12 bg-surface-charcoal p-6 sm:p-10 lg:col-span-8">
+            <EnquiryForm initialService={initialService} />
+          </div>
         </div>
       </section>
     </>

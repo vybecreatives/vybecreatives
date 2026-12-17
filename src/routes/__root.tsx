@@ -1,11 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts, type ErrorComponentProps } from "@tanstack/react-router";
-import { MotionConfig } from "motion/react";
+import { Outlet, Link, createRootRouteWithContext, useRouter, useRouterState, HeadContent, Scripts, type ErrorComponentProps } from "@tanstack/react-router";
+import { MotionConfig, motion } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { buildStudioJsonLd, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -44,12 +45,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vybe Creatives — Branding, Design & Digital Experiences" },
-      { name: "description", content: "Vybe Creatives builds bold brands, powerful visuals, and digital experiences through strategy, design, content, and motion." },
+      { name: "theme-color", content: "#161412" },
+      { title: "Vybe Creatives | Creative & Digital Studio in Bangalore" },
+      { name: "description", content: "Vybe Creatives is a creative technology studio in BTM Layout, Bengaluru building distinctive brands, high-craft websites, UI/UX, AI agents, and mobile apps." },
       { name: "author", content: "Vybe Creatives" },
-      { property: "og:title", content: "Vybe Creatives — Create the Vybe" },
-      { property: "og:description", content: "Ideas into identity. Creativity into impact." },
+      { property: "og:title", content: "Vybe Creatives | Creative & Digital Studio in Bangalore" },
+      { property: "og:description", content: "Creative thinking. Distinctive design. Intelligent technology." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -57,7 +61,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;750;800&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -67,16 +71,37 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  return <html lang="en"><head><HeadContent /></head><body>{children}<Scripts /></body></html>;
+  const studioSchema = JSON.stringify(buildStudioJsonLd());
+  return (
+    <html lang="en" className="dark">
+      <head>
+        <HeadContent />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: studioSchema }} />
+      </head>
+      <body className="relative bg-background text-foreground antialiased">
+        <div className="surface-grain pointer-events-none fixed inset-0 z-50 opacity-50" aria-hidden="true" />
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
 }
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
     <QueryClientProvider client={queryClient}>
       <MotionConfig reducedMotion="user">
         <SiteHeader />
-        <main><Outlet /></main>
+        <motion.main
+          key={pathname}
+          initial={{ opacity: 0.92, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Outlet />
+        </motion.main>
         <SiteFooter />
       </MotionConfig>
     </QueryClientProvider>

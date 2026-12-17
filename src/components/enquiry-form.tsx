@@ -66,7 +66,8 @@ export function EnquiryForm({ initialService = "" }: { initialService?: string }
             <select id="service" aria-invalid={Boolean(errors.service)} className={cn(inputClass, "cursor-pointer bg-background")} {...register("service")}>
               <option value="">Choose a service</option>
               {services.map((service) => <option key={service.id} value={service.title}>{service.title}</option>)}
-              <option value="Not sure yet">Not sure yet — help me choose</option>
+              <option value="Multiple Services">Multiple Services</option>
+              <option value="Not Sure Yet">Not Sure Yet — help me choose</option>
             </select>
           </Field>
           <Field label="Budget (optional)" error={errors.budget?.message} id="budget">
