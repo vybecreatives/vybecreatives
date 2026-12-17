@@ -1,32 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, BrainCircuit, Layers, Monitor, Palette, Smartphone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { z } from "zod";
+import { AmbientCanvas } from "@/components/ambient-canvas";
+import { AnimatedServiceIcon } from "@/components/animated-service-icon";
 import { CtaSection } from "@/components/cta-section";
-import { PageHero, Reveal, SectionHeading } from "@/components/motion-primitives";
+import { DepthStage, PageHero, Reveal, SectionHeading } from "@/components/motion-primitives";
 import { ServiceVisual } from "@/components/service-visual";
-import { aiSpectrum, services, type ServiceIconKey } from "@/lib/content";
+import { aiSpectrum, services } from "@/lib/content";
 import { buildBreadcrumbJsonLd, buildPageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-
-const serviceIconMap: Record<ServiceIconKey, typeof Palette> = {
-  palette: Palette,
-  monitor: Monitor,
-  brain: BrainCircuit,
-  smartphone: Smartphone,
-  layers: Layers,
-};
 
 export const Route = createFileRoute("/services")({
   validateSearch: z.object({ service: z.string().default("branding-identity").catch("branding-identity") }),
   head: () =>
     buildPageHead({
-      title: "Creative, Web, AI & App Development Services | Vybe Creatives",
+      title: "Creative, Marketing, Content, Web, AI & App Services | Vybe Creatives",
       description:
-        "Branding & visual identity, website design & development, AI agents & automation, mobile app development, and UI/UX product design.",
+        "Branding & visual identity, digital marketing & growth, content creation & production, website development, AI agents & automation, mobile apps, and UI/UX.",
       path: "/services",
       ogTitle: "Services — Vybe Creatives",
       ogDescription:
-        "Explore how Vybe Creatives unites branding, websites, AI agents, mobile apps, and UI/UX product design.",
+        "Explore how Vybe Creatives unites branding, digital marketing, content, websites, AI agents, and mobile apps.",
     }),
   component: ServicesPage,
 });
@@ -46,7 +40,8 @@ function ServicesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumb }} />
       <PageHero
-        eyebrow="Services / Five core disciplines"
+        ambient="services"
+        eyebrow="Services / Seven core disciplines"
         title={
           <>
             Creative thinking.
@@ -54,7 +49,7 @@ function ServicesPage() {
             <span className="text-gradient-brand">Intelligent execution.</span>
           </>
         }
-        copy="Five focused capabilities designed to take an idea from brand foundation to websites, AI workflows, mobile apps, and digital products."
+        copy="Every capability works together to take your brand from identity and content to websites, AI workflows, and mobile apps."
       />
 
       <section className="border-b border-cream/10 bg-surface-charcoal py-7 text-cream">
@@ -80,82 +75,83 @@ function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-background py-16 text-cream sm:py-24">
-        <div className="shell space-y-20 sm:space-y-28">
+      <section className="relative overflow-hidden bg-background py-16 text-cream sm:py-24">
+        <AmbientCanvas variant="services" className="opacity-60" />
+        <div className="shell relative space-y-20 sm:space-y-28">
           {services.map((service, index) => {
-            const Icon = serviceIconMap[service.icon];
             const related = services.filter((candidate) => service.relatedIds.includes(candidate.id));
             const reverse = index % 2 === 1;
             return (
-              <article
-                key={service.id}
-                id={service.id}
-                className="scroll-mt-28 border-b border-cream/12 pb-20 last:border-b-0 last:pb-0"
-              >
-                <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-                  <div className={cn("lg:col-span-7", reverse && "lg:order-2")}>
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-brand-orange">{service.number}</span>
-                      <Icon className="size-4 text-brand-gold" aria-hidden="true" />
-                      <span className="eyebrow text-cream/45">{service.shortTitle}</span>
-                    </div>
-                    <Reveal className="mt-4">
-                      <h2 className="font-display text-[clamp(2rem,4vw,3.8rem)] font-bold leading-[0.98] tracking-[-0.05em] text-cream">
-                        {service.title}
-                      </h2>
-                    </Reveal>
-                    <p className="mt-4 font-display text-xl font-medium text-brand-gold">{service.tagline}</p>
-                    <p className="mt-4 max-w-2xl text-base leading-7 text-cream/70">{service.description}</p>
-
-                    <div className="mt-7 grid gap-5 border-y border-cream/12 py-5 sm:grid-cols-2">
-                      <div>
-                        <p className="eyebrow text-cream/45">Problem solved</p>
-                        <p className="mt-2 text-sm leading-6 text-cream/65">{service.problemSolved}</p>
+              <DepthStage key={service.id}>
+                <article
+                  id={service.id}
+                  className="group scroll-mt-28 border-b border-cream/12 pb-20 last:border-b-0 last:pb-0"
+                >
+                  <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+                    <div className={cn("lg:col-span-7", reverse && "lg:order-2")}>
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs text-brand-orange">{service.number}</span>
+                        <AnimatedServiceIcon icon={service.icon} active />
+                        <span className="eyebrow text-cream/45">{service.shortTitle}</span>
                       </div>
-                      <div>
-                        <p className="eyebrow text-cream/45">Best suited for</p>
-                        <p className="mt-2 text-sm leading-6 text-cream/65">{service.suitableFor}</p>
-                      </div>
-                    </div>
+                      <Reveal className="mt-4">
+                        <h2 className="font-display text-[clamp(2rem,4vw,3.8rem)] font-bold leading-[0.98] tracking-[-0.05em] text-cream">
+                          {service.title}
+                        </h2>
+                      </Reveal>
+                      <p className="mt-4 font-display text-xl font-medium text-brand-gold">{service.tagline}</p>
+                      <p className="mt-4 max-w-2xl text-base leading-7 text-cream/70">{service.description}</p>
 
-                    <div className="mt-7">
-                      <p className="eyebrow text-cream/45">Deliverables</p>
-                      <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                        {service.items.map((item) => (
-                          <li key={item} className="flex items-center gap-3 text-sm text-cream/75">
-                            <span className="size-1.5 shrink-0 rounded-full bg-brand-orange" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-9 flex flex-wrap items-center gap-6">
-                      <Link
-                        to="/contact"
-                        search={{ service: service.title }}
-                        className="inline-flex min-h-12 items-center gap-3 rounded-full bg-brand-orange px-6 text-xs font-bold tracking-[0.12em] text-ink uppercase transition-colors hover:bg-brand-gold"
-                      >
-                        Discuss your project <ArrowUpRight className="size-4" aria-hidden="true" />
-                      </Link>
-                      {related.length > 0 ? (
-                        <div className="flex flex-wrap items-center gap-3 text-xs text-cream/55">
-                          <span className="uppercase tracking-[0.1em]">Pairs with:</span>
-                          {related.map((rel) => (
-                            <a key={rel.id} href={`#${rel.id}`} className="underline decoration-cream/25 underline-offset-4 hover:text-brand-gold">
-                              {rel.shortTitle}
-                            </a>
-                          ))}
+                      <div className="mt-7 grid gap-5 border-y border-cream/12 py-5 sm:grid-cols-2">
+                        <div>
+                          <p className="eyebrow text-cream/45">Problem solved</p>
+                          <p className="mt-2 text-sm leading-6 text-cream/65">{service.problemSolved}</p>
                         </div>
-                      ) : null}
+                        <div>
+                          <p className="eyebrow text-cream/45">Best suited for</p>
+                          <p className="mt-2 text-sm leading-6 text-cream/65">{service.suitableFor}</p>
+                        </div>
+                      </div>
+
+                      <div className="mt-7">
+                        <p className="eyebrow text-cream/45">Deliverables</p>
+                        <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                          {service.items.map((item) => (
+                            <li key={item} className="flex items-center gap-3 text-sm text-cream/75">
+                              <span className="size-1.5 shrink-0 rounded-full bg-brand-orange" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="mt-9 flex flex-wrap items-center gap-6">
+                        <Link
+                          to="/contact"
+                          search={{ service: service.title }}
+                          className="inline-flex min-h-12 items-center gap-3 rounded-full bg-brand-orange px-6 text-xs font-bold tracking-[0.12em] text-ink uppercase transition-colors hover:bg-brand-gold"
+                        >
+                          Discuss your project <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </Link>
+                        {related.length > 0 ? (
+                          <div className="flex flex-wrap items-center gap-3 text-xs text-cream/55">
+                            <span className="uppercase tracking-[0.1em]">Pairs with:</span>
+                            {related.map((rel) => (
+                              <a key={rel.id} href={`#${rel.id}`} className="underline decoration-cream/25 underline-offset-4 hover:text-brand-gold">
+                                {rel.shortTitle}
+                              </a>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+
+                    <div className={cn("lg:col-span-5", reverse && "lg:order-1")}>
+                      <ServiceVisual serviceId={service.id} />
                     </div>
                   </div>
-
-                  <div className={cn("lg:col-span-5", reverse && "lg:order-1")}>
-                    <ServiceVisual serviceId={service.id} />
-                  </div>
-                </div>
-              </article>
+                </article>
+              </DepthStage>
             );
           })}
         </div>

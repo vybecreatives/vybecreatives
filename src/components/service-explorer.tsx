@@ -1,16 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, BrainCircuit, Layers, Monitor, Palette, Plus, Smartphone } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import type { Service, ServiceIconKey } from "@/lib/content";
+import { AnimatedServiceIcon } from "@/components/animated-service-icon";
+import type { Service } from "@/lib/content";
 import { cn } from "@/lib/utils";
-
-const iconMap: Record<ServiceIconKey, typeof Palette> = {
-  palette: Palette,
-  monitor: Monitor,
-  brain: BrainCircuit,
-  smartphone: Smartphone,
-  layers: Layers,
-};
 
 export function ServiceExplorer({
   services,
@@ -25,7 +18,6 @@ export function ServiceExplorer({
     <div className="border-t border-cream/15">
       {services.map((service) => {
         const open = selectedId === service.id;
-        const Icon = iconMap[service.icon];
         return (
           <article
             key={service.id}
@@ -39,25 +31,19 @@ export function ServiceExplorer({
               onClick={() => onSelect(open ? "" : service.id)}
               aria-expanded={open}
               aria-controls={`service-panel-${service.id}`}
-              className="group grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 py-6 text-left sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:gap-6 sm:py-8"
+              className="group grid w-full grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-3 py-6 text-left sm:grid-cols-[6.5rem_minmax(0,1fr)_auto] sm:gap-6 sm:py-8"
             >
               <div className="flex items-center gap-3">
                 <span className={cn("font-mono text-xs transition-colors", open ? "text-brand-orange" : "text-cream/45")}>
                   {service.number}
                 </span>
-                <Icon
-                  className={cn(
-                    "hidden size-4 transition-transform duration-300 group-hover:scale-110 sm:block",
-                    open ? "text-brand-orange" : "text-cream/40 group-hover:text-brand-gold",
-                  )}
-                  aria-hidden="true"
-                />
+                <AnimatedServiceIcon icon={service.icon} active={open} className="hidden sm:inline-flex" />
               </div>
               <div>
-                <span className="block font-display text-[clamp(1.35rem,2.8vw,2.9rem)] font-semibold leading-none tracking-[-0.045em] text-cream transition-transform duration-500 group-hover:translate-x-2">
+                <span className="block font-display text-[clamp(1.35rem,2.7vw,2.75rem)] font-semibold leading-none tracking-[-0.045em] text-cream transition-transform duration-500 group-hover:translate-x-2">
                   {service.title}
                 </span>
-                <span className="mt-2 block text-xs text-cream/50 sm:text-sm">{service.tagline}</span>
+                <span className="mt-2 block text-xs text-cream/55 sm:text-sm">{service.tagline}</span>
               </div>
               <motion.span
                 animate={{ rotate: open ? 45 : 0 }}
@@ -79,7 +65,7 @@ export function ServiceExplorer({
                   transition={{ height: { duration: 0.45, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.25 } }}
                   className="overflow-hidden"
                 >
-                  <div className="grid gap-8 pb-10 pl-[2.5rem] pr-2 sm:grid-cols-12 sm:pl-[7rem] lg:pb-12">
+                  <div className="grid gap-8 pb-10 pl-[3rem] pr-2 sm:grid-cols-12 sm:pl-[8rem] lg:pb-12">
                     <div className="space-y-4 sm:col-span-5">
                       <p className="text-sm leading-6 text-cream/70">{service.description}</p>
                       <p className="text-xs leading-6 text-cream/50">{service.problemSolved}</p>

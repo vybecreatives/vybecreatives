@@ -37,6 +37,7 @@ function ContactPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumb }} />
       <PageHero
+        ambient="contact"
         eyebrow="Let’s talk"
         title={
           <>
@@ -49,7 +50,7 @@ function ContactPage() {
       />
 
       <section className="relative overflow-hidden bg-background py-20 text-cream sm:py-28">
-        <AmbientCanvas variant="subtle" />
+        <AmbientCanvas variant="contact" />
         <div className="shell relative grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow text-brand-gold">( Start a conversation )</p>

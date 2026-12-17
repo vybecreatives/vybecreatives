@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Code, Compass, PenTool, Rocket, Search } from "lucide-react";
+import { AmbientCanvas } from "@/components/ambient-canvas";
 import { processSteps, type ProcessIconKey } from "@/lib/content";
 import { Reveal, SectionHeading } from "@/components/motion-primitives";
 
@@ -19,8 +20,9 @@ export function ProcessSection({ detailed = false }: { detailed?: boolean }) {
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
 
   return (
-    <section ref={section} className="border-t border-cream/10 bg-background py-24 text-cream sm:py-32">
-      <div className="shell">
+    <section ref={section} className="relative overflow-hidden border-t border-cream/10 bg-background py-24 text-cream sm:py-32">
+      <AmbientCanvas variant="process" />
+      <div className="shell relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="( How we work )"

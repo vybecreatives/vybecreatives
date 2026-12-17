@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AmbientCanvas } from "@/components/ambient-canvas";
 import { CtaSection } from "@/components/cta-section";
-import { ButtonLink, PageHero, Reveal, SectionHeading } from "@/components/motion-primitives";
-import { VybeBrandSculpture } from "@/components/vybe-brand-sculpture";
+import { ButtonLink, DepthStage, PageHero, Reveal, SectionHeading } from "@/components/motion-primitives";
 import { WhySection } from "@/components/why-section";
 import { aboutBeliefs, approachPillars, audienceGroups, services } from "@/lib/content";
 import { buildBreadcrumbJsonLd, buildPageHead } from "@/lib/seo";
@@ -12,7 +11,7 @@ export const Route = createFileRoute("/about")({
     buildPageHead({
       title: "About Vybe Creatives | Creative Studio in Bengaluru",
       description:
-        "Vybe Creatives is a creative technology studio uniting brand identity, web engineering, UI/UX, AI agents, and mobile apps.",
+        "Vybe Creatives unites branding, digital marketing, content production, web engineering, AI agents, and mobile apps.",
       path: "/about",
       ogTitle: "About Vybe Creatives — Different Thinking. Distinctive Outcomes.",
       ogDescription:
@@ -33,7 +32,8 @@ function AboutPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumb }} />
       <PageHero
-        eyebrow="About Vybe / Creative technology studio"
+        ambient="about"
+        eyebrow="About Vybe"
         title={
           <>
             Different thinking.
@@ -41,31 +41,48 @@ function AboutPage() {
             <span className="text-gradient-brand">Distinctive outcomes.</span>
           </>
         }
-        copy="Vybe Creatives exists at the intersection of creativity, design, and technology."
+        copy="Vybe Creatives exists at the intersection of creativity, marketing, and technology."
       />
 
       <section className="relative overflow-hidden bg-surface-charcoal py-24 text-cream sm:py-32">
-        <AmbientCanvas variant="subtle" />
-        <div className="shell relative grid gap-14 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-brand-gold">( The meaning of Vybe )</p>
-            <Reveal className="mt-6">
-              <h2 className="font-display text-[clamp(2.2rem,4.4vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-cream">
-                Inspired by the energy a brand creates.
-              </h2>
-            </Reveal>
-            <div className="mt-10 grid gap-6 border-t border-cream/15 pt-8 sm:grid-cols-2">
-              <p className="text-base leading-7 text-cream/70">
-                Vybe is a fresh take on <span className="font-medium text-cream">vibe</span>—the emotion, clarity, and identity people experience from the very first interaction.
-              </p>
-              <p className="text-base leading-7 text-cream/60">
-                We combine visual craft with practical engineering so ideas don’t stay in slide decks—they launch, perform, and evolve.
-              </p>
+        <AmbientCanvas variant="about" />
+        <div className="shell relative">
+          <DepthStage>
+            <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <p className="eyebrow text-brand-gold">( The meaning of Vybe )</p>
+                <Reveal className="mt-6">
+                  <h2 className="font-display text-[clamp(2.2rem,4.4vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-cream">
+                    Inspired by the energy a brand creates.
+                  </h2>
+                </Reveal>
+                <div className="mt-10 grid gap-6 border-t border-cream/15 pt-8 sm:grid-cols-2">
+                  <p className="text-base leading-7 text-cream/70">
+                    Vybe is a fresh take on <span className="font-medium text-cream">vibe</span>—the emotion, clarity, and identity people experience from the very first interaction.
+                  </p>
+                  <p className="text-base leading-7 text-cream/60">
+                    We combine visual craft, marketing clarity, and practical engineering so ideas launch, perform, and evolve.
+                  </p>
+                </div>
+              </div>
+              <div className="lg:col-span-5">
+                <div className="relative overflow-hidden rounded-sm border border-cream/12 bg-background/85 p-8">
+                  <div className="surface-grid pointer-events-none absolute inset-0 opacity-45" />
+                  <div className="relative space-y-5">
+                    <p className="font-mono text-[11px] text-brand-gold uppercase">Studio Ethos</p>
+                    <p className="font-display text-3xl font-semibold leading-tight tracking-[-0.04em] text-cream">
+                      Ideas with identity.
+                      <br />
+                      <span className="text-gradient-brand">Technology with purpose.</span>
+                    </p>
+                    <p className="text-sm leading-6 text-cream/60">
+                      Every engagement brings strategy, design, content, and code into the same room.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="lg:col-span-5">
-            <VybeBrandSculpture size="lg" />
-          </div>
+          </DepthStage>
         </div>
       </section>
 
@@ -96,7 +113,7 @@ function AboutPage() {
                 <span className="text-gradient-brand">Build. Evolve.</span>
               </>
             }
-            copy="Brand strategy, interface design, engineering, and AI automation belong in the same conversation."
+            copy="Brand strategy, content, interface design, engineering, and AI automation belong in the same conversation."
           />
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {approachPillars.map((pillar, index) => (
@@ -121,7 +138,7 @@ function AboutPage() {
           <div className="lg:col-span-6">
             <p className="eyebrow text-brand-gold">( What we build )</p>
             <h2 className="mt-6 font-display text-3xl font-semibold tracking-[-0.045em] text-cream sm:text-4xl">
-              Five core capabilities.
+              Core capabilities.
             </h2>
             <ul className="mt-8 divide-y divide-cream/12 border-y border-cream/12">
               {services.map((service) => (

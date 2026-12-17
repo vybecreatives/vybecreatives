@@ -3,9 +3,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { z } from "zod";
 import { AmbientCanvas } from "@/components/ambient-canvas";
 import { CtaSection } from "@/components/cta-section";
-import { ButtonLink, PageHero, Reveal } from "@/components/motion-primitives";
+import { ButtonLink, DepthStage, PageHero, Reveal } from "@/components/motion-primitives";
 import { ProjectCard } from "@/components/project-card";
-import { VybeBrandSculpture } from "@/components/vybe-brand-sculpture";
 import { projectCategories, projects } from "@/lib/content";
 import { buildBreadcrumbJsonLd, buildPageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -42,6 +41,7 @@ function WorkPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumb }} />
       <PageHero
+        ambient="work"
         eyebrow="Our work / Archive"
         title={
           <>
@@ -101,44 +101,50 @@ function WorkPage() {
               </motion.div>
             </>
           ) : (
-            <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-6">
-                <p className="eyebrow text-brand-gold">( Publishing soon )</p>
-                <Reveal className="mt-6">
-                  <h2 className="font-display text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-cream">
-                    Real work only.
-                    <br />
-                    No fabricated case studies.
-                  </h2>
+            <DepthStage>
+              <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-6">
+                  <p className="eyebrow text-brand-gold">( Publishing soon )</p>
+                  <Reveal className="mt-6">
+                    <h2 className="font-display text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-cream">
+                      Real work only.
+                      <br />
+                      No fabricated case studies.
+                    </h2>
+                  </Reveal>
+                  <p className="mt-6 max-w-lg text-base leading-7 text-cream/65">
+                    As our brand, marketing, content, website, AI, and mobile engagements go live, each verified project will be documented here.
+                  </p>
+
+                  <div className="mt-10 flex flex-wrap gap-3">
+                    <ButtonLink to="/contact" variant="orange">Let’s Talk</ButtonLink>
+                    <ButtonLink to="/services" variant="outline-light">Explore Services</ButtonLink>
+                  </div>
+                </div>
+
+                <Reveal delay={0.12} className="lg:col-span-6">
+                  <div className="grid grid-cols-2 gap-4">
+                    {[
+                      ["01", "Branding", "Identity systems & guidelines"],
+                      ["02", "Marketing & Content", "Campaigns, reels & growth"],
+                      ["03", "Web & UI/UX", "Platforms & product systems"],
+                      ["04", "AI & Mobile", "Agents, workflows & apps"],
+                    ].map(([num, title, desc]) => (
+                      <div key={num} className="flex aspect-[4/3] flex-col justify-between rounded-sm border border-cream/12 bg-background/85 p-5">
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-xs text-brand-orange">{num}</span>
+                          <span className="size-1.5 rounded-full bg-brand-gold/70" />
+                        </div>
+                        <div>
+                          <h3 className="font-display text-lg font-semibold text-cream">{title}</h3>
+                          <p className="mt-1 text-xs leading-5 text-cream/55">{desc}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </Reveal>
-                <p className="mt-6 max-w-lg text-base leading-7 text-cream/65">
-                  As our brand, website, AI, and mobile engagements go live, each verified project will be documented here.
-                </p>
-
-                <div className="mt-10 grid gap-4 sm:grid-cols-3">
-                  {[
-                    ["01", "Branding", "Identity systems & guidelines"],
-                    ["02", "Web & UI/UX", "Digital platforms & products"],
-                    ["03", "AI & Mobile", "Agents, workflows & apps"],
-                  ].map(([num, title, desc]) => (
-                    <div key={num} className="rounded-sm border border-cream/12 bg-background/85 p-5">
-                      <span className="font-mono text-xs text-brand-orange">{num}</span>
-                      <h3 className="mt-4 font-display text-lg font-semibold text-cream">{title}</h3>
-                      <p className="mt-1.5 text-xs leading-5 text-cream/55">{desc}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-10 flex flex-wrap gap-3">
-                  <ButtonLink to="/contact" variant="orange">Let’s Talk</ButtonLink>
-                  <ButtonLink to="/services" variant="outline-light">Explore Services</ButtonLink>
-                </div>
               </div>
-
-              <Reveal delay={0.12} className="lg:col-span-6">
-                <VybeBrandSculpture size="lg" />
-              </Reveal>
-            </div>
+            </DepthStage>
           )}
         </div>
       </section>
