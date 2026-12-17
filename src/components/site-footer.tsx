@@ -74,7 +74,6 @@ export function SiteFooter() {
         </div>
         <div className="mt-16 flex flex-col gap-3 border-t border-cream/10 pt-6 text-[10px] font-medium tracking-[0.12em] text-cream/40 uppercase sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Vybe Creatives. All rights reserved.</p>
-          <p>Building brands, digital experiences, and intelligent solutions.</p>
         </div>
       </div>
     </footer>

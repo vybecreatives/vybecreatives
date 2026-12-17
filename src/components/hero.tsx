@@ -28,23 +28,6 @@ export function Hero() {
       <AmbientCanvas variant="hero" />
 
       <div className="shell relative z-10 flex flex-1 flex-col">
-        <div className="flex flex-wrap items-center gap-3">
-          <motion.span
-            initial={reduceMotion ? false : { scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.4, type: "spring", stiffness: 180 }}
-            className="size-2 rounded-full bg-brand-orange"
-          />
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="eyebrow text-cream/65"
-          >
-            Vybe Creatives <span className="mx-2 text-brand-orange">/</span> Creative & Digital Studio
-          </motion.p>
-        </div>
-
         <motion.div
           {...(reduceMotion ? {} : { style: { y: copyY, opacity: copyOpacity, rotateX: depthRotateX } })}
           className="my-auto py-12 sm:py-16"
