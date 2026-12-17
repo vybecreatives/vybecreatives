@@ -35,6 +35,7 @@ export function EnquiryForm({ initialService = "" }: { initialService?: string }
   });
 
   const onSubmit = handleSubmit((values) => {
+    if (mutation.isPending) return;
     setFormError("");
     mutation.mutate({ data: values });
   });

@@ -52,7 +52,7 @@ function AboutPage() {
               <div className="lg:col-span-7">
                 <p className="eyebrow text-brand-gold">( The meaning of Vybe )</p>
                 <Reveal className="mt-6">
-                  <h2 className="font-display text-[clamp(2.2rem,4.4vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-cream">
+                  <h2 className="font-display text-[clamp(1.85rem,3.4vw,3.4rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-cream">
                     Inspired by the energy a brand creates.
                   </h2>
                 </Reveal>
@@ -93,7 +93,7 @@ function AboutPage() {
             {aboutBeliefs.map((line, index) => (
               <Reveal key={line} delay={index * 0.05} className="grid items-center gap-4 border-b border-cream/15 py-6 sm:grid-cols-[4rem_minmax(0,1fr)] sm:py-8">
                 <span className="font-mono text-xs text-brand-orange">0{index + 1}</span>
-                <p className="font-display text-[clamp(1.6rem,3.6vw,3.4rem)] font-semibold leading-tight tracking-[-0.045em] text-cream">
+                <p className="font-display text-[clamp(1.4rem,2.7vw,2.6rem)] font-semibold leading-tight tracking-[-0.04em] text-cream">
                   {line}
                 </p>
               </Reveal>

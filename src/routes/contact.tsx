@@ -41,12 +41,12 @@ function ContactPage() {
         eyebrow="Let’s talk"
         title={
           <>
-            Let’s make something
+            Let’s talk about
             <br />
-            <span className="text-gradient-brand">meaningful.</span>
+            <span className="text-gradient-brand">what you’re building.</span>
           </>
         }
-        copy="Have a website in mind, a brand to build, an app to create, or a process you want to automate? Tell us what you’re thinking."
+        copy="Whether you’re building a brand, planning a marketing campaign, creating content, developing a website or mobile app, or exploring AI automation, tell us what you have in mind. Let’s find the right way to bring it to life."
       />
 
       <section className="relative overflow-hidden bg-background py-20 text-cream sm:py-28">

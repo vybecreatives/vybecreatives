@@ -40,7 +40,7 @@ export function ServiceExplorer({
                 <AnimatedServiceIcon icon={service.icon} active={open} className="hidden sm:inline-flex" />
               </div>
               <div>
-                <span className="block font-display text-[clamp(1.35rem,2.7vw,2.75rem)] font-semibold leading-none tracking-[-0.045em] text-cream transition-transform duration-500 group-hover:translate-x-2">
+                <span className="block font-display text-[clamp(1.2rem,2.1vw,2.1rem)] font-semibold leading-none tracking-[-0.04em] text-cream transition-transform duration-500 group-hover:translate-x-2">
                   {service.title}
                 </span>
                 <span className="mt-2 block text-xs text-cream/55 sm:text-sm">{service.tagline}</span>

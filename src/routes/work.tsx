@@ -106,7 +106,7 @@ function WorkPage() {
                 <div className="lg:col-span-6">
                   <p className="eyebrow text-brand-gold">( Publishing soon )</p>
                   <Reveal className="mt-6">
-                    <h2 className="font-display text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-cream">
+                    <h2 className="font-display text-[clamp(1.75rem,3.1vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-cream">
                       Real work only.
                       <br />
                       No fabricated case studies.

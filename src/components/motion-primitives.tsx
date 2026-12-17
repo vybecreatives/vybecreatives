@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { AmbientCanvas } from "@/components/ambient-canvas";
 import { cn } from "@/lib/utils";
@@ -75,6 +75,12 @@ type ButtonLinkProps = {
 };
 
 export function ButtonLink({ to, children, variant = "orange", className, search }: ButtonLinkProps) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const handleClick = () => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: pathname === to ? "smooth" : "auto" });
+    }
+  };
   return (
     <motion.div
       whileHover={{ y: -3, scale: 1.01 }}
@@ -85,6 +91,7 @@ export function ButtonLink({ to, children, variant = "orange", className, search
       <Link
         to={to}
         {...(search ? { search } : {})}
+        onClick={handleClick}
         className={cn(
           "group inline-flex min-h-13 items-center justify-center gap-5 rounded-full px-6 py-3 text-xs font-bold tracking-[0.13em] uppercase transition-all duration-300 sm:px-7",
           variant === "orange" &&

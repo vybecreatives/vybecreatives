@@ -13,7 +13,7 @@ export function SiteFooter() {
             <Link to="/" aria-label="Vybe Creatives home">
               <BrandLogo className="w-44 sm:w-48" />
             </Link>
-            <p className="mt-8 max-w-md font-display text-2xl font-medium leading-tight tracking-[-0.035em] text-cream/90">
+            <p className="mt-7 max-w-md font-display text-xl font-medium leading-snug tracking-[-0.03em] text-cream/90">
               Good ideas. Bold creativity. Technology that moves things forward.
             </p>
             <div className="mt-8">
@@ -59,8 +59,8 @@ export function SiteFooter() {
             </div>
             <div className="col-span-2 sm:col-span-1">
               <p className="eyebrow text-cream/40">Start a conversation</p>
-              <p className="mt-5 max-w-[16rem] text-sm leading-6 text-cream/60">
-                Have a brand, marketing campaign, content idea, website, AI workflow, or mobile app in mind? Let’s give it a direction.
+              <p className="mt-5 max-w-[17rem] text-sm leading-6 text-cream/60">
+                Have a website in mind, a brand to build, a marketing campaign to launch, content to create, an app to build, or a process you want to automate? Tell us what you’re thinking.
               </p>
               <Link
                 to="/contact"

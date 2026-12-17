@@ -95,7 +95,7 @@ function ServicesPage() {
                         <span className="eyebrow text-cream/45">{service.shortTitle}</span>
                       </div>
                       <Reveal className="mt-4">
-                        <h2 className="font-display text-[clamp(2rem,4vw,3.8rem)] font-bold leading-[0.98] tracking-[-0.05em] text-cream">
+                        <h2 className="font-display text-[clamp(1.75rem,3.1vw,2.9rem)] font-bold leading-[1.02] tracking-[-0.045em] text-cream">
                           {service.title}
                         </h2>
                       </Reveal>

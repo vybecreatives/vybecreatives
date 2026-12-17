@@ -16,8 +16,8 @@ export function CtaSection() {
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-8 border-t border-cream/15 pt-8 lg:grid-cols-12 lg:items-center">
-          <p className="max-w-lg text-base leading-7 text-cream/65 lg:col-span-6">
-            Whether you’re a founder shaping a new brand, a growing business modernising your web presence, or a team exploring AI automation and mobile products—we’d love to hear what you’re building.
+          <p className="max-w-xl text-base leading-7 text-cream/65 lg:col-span-6">
+            From building distinctive brands and planning digital marketing campaigns to creating compelling content, developing websites and mobile apps, designing digital products, and automating workflows with AI—we bring creative ideas and technology together to help businesses move forward.
           </p>
           <div className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
             <ButtonLink to="/contact" variant="orange">Let’s Talk</ButtonLink>

@@ -95,28 +95,28 @@
 
 @utility display-hero {
   font-family: var(--font-display);
-  font-size: clamp(3.55rem, 9.6vw, 9.5rem);
+  font-size: clamp(2.65rem, 6.4vw, 6.25rem);
   font-weight: 800;
-  line-height: 0.84;
-  letter-spacing: -0.068em;
+  line-height: 0.9;
+  letter-spacing: -0.058em;
   text-transform: uppercase;
 }
 
 @utility display-page {
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 7.4vw, 7.6rem);
+  font-size: clamp(2.35rem, 5vw, 5rem);
   font-weight: 750;
-  line-height: 0.88;
-  letter-spacing: -0.06em;
+  line-height: 0.94;
+  letter-spacing: -0.052em;
   text-transform: uppercase;
 }
 
 @utility display-section {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6vw, 6.25rem);
+  font-size: clamp(2rem, 4.1vw, 4.15rem);
   font-weight: 700;
-  line-height: 0.91;
-  letter-spacing: -0.058em;
+  line-height: 0.96;
+  letter-spacing: -0.048em;
   text-transform: uppercase;
 }
 
