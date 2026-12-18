@@ -53,14 +53,14 @@ export function ProcessSection({ detailed = false }: { detailed?: boolean }) {
             {processSteps.map((step, index) => {
               const Icon = processIconMap[step.icon];
               return (
-                <Reveal key={step.number} delay={index * 0.07} className="group relative grid grid-cols-[3.25rem_minmax(0,1fr)] gap-5 lg:block">
+                <Reveal key={step.number} delay={index * 0.07} className="group relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 sm:grid-cols-[3.25rem_minmax(0,1fr)] sm:gap-5 lg:block">
                   <div className="relative z-10 flex items-center gap-3">
                     <div className="flex size-10 items-center justify-center rounded-full border border-brand-orange bg-brand-orange font-mono text-[11px] font-bold text-ink shadow-[0_0_20px_-4px_rgba(255,106,0,0.65)] transition-transform duration-300 group-hover:scale-110">
                       {step.number}
                     </div>
                     <Icon className="hidden size-4 text-cream/45 transition-colors group-hover:text-brand-gold lg:block" aria-hidden="true" />
                   </div>
-                  <div className="lg:mt-10">
+                  <div className="min-w-0 lg:mt-10">
                     <h3 className="font-display text-2xl font-semibold tracking-[-0.04em] text-cream sm:text-3xl">
                       {step.title}
                     </h3>

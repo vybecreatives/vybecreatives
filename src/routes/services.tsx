@@ -87,8 +87,8 @@ function ServicesPage() {
                   id={service.id}
                   className="group scroll-mt-28 border-b border-cream/12 pb-20 last:border-b-0 last:pb-0"
                 >
-                  <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-                    <div className={cn("lg:col-span-7", reverse && "lg:order-2")}>
+                  <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+                    <div className={cn("min-w-0 lg:col-span-7", reverse && "lg:order-2")}>
                       <div className="flex items-center gap-3">
                         <span className="font-mono text-xs text-brand-orange">{service.number}</span>
                         <AnimatedServiceIcon icon={service.icon} active />
@@ -146,7 +146,7 @@ function ServicesPage() {
                       </div>
                     </div>
 
-                    <div className={cn("lg:col-span-5", reverse && "lg:order-1")}>
+                    <div className={cn("min-w-0 lg:col-span-5", reverse && "lg:order-1")}>
                       <ServiceVisual serviceId={service.id} />
                     </div>
                   </div>

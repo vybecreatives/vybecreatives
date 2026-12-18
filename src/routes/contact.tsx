@@ -51,8 +51,8 @@ function ContactPage() {
 
       <section className="relative overflow-hidden bg-background py-20 text-cream sm:py-28">
         <AmbientCanvas variant="contact" />
-        <div className="shell relative grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="shell relative grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="min-w-0 lg:col-span-4">
             <p className="eyebrow text-brand-gold">( Start a conversation )</p>
             <h2 className="mt-6 font-display text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-cream sm:text-4xl">
               Bring the brief.
@@ -88,7 +88,7 @@ function ContactPage() {
             </div>
           </div>
 
-          <div className="relative rounded-sm border border-cream/12 bg-surface-charcoal/90 p-6 sm:p-10 lg:col-span-8">
+          <div className="relative min-w-0 rounded-sm border border-cream/12 bg-surface-charcoal/90 p-5 sm:p-10 lg:col-span-8">
             <EnquiryForm initialService={initialService} />
           </div>
         </div>

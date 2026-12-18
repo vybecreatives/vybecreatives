@@ -93,7 +93,7 @@ function AboutPage() {
             {aboutBeliefs.map((line, index) => (
               <Reveal key={line} delay={index * 0.05} className="grid items-center gap-4 border-b border-cream/15 py-6 sm:grid-cols-[4rem_minmax(0,1fr)] sm:py-8">
                 <span className="font-mono text-xs text-brand-orange">0{index + 1}</span>
-                <p className="font-display text-[clamp(1.4rem,2.7vw,2.6rem)] font-semibold leading-tight tracking-[-0.04em] text-cream">
+                <p className="min-w-0 font-display text-[clamp(1.35rem,2.7vw,2.6rem)] font-semibold leading-tight tracking-[-0.04em] text-cream">
                   {line}
                 </p>
               </Reveal>

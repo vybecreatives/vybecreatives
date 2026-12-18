@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://vybecreatives.vercel.app/sitemap.xml
+Sitemap: https://vybecreatives.com/sitemap.xml

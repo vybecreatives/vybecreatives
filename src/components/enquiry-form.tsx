@@ -64,7 +64,7 @@ export function EnquiryForm({ initialService = "" }: { initialService?: string }
             <input id="company" autoComplete="organization" placeholder="Your brand name" className={inputClass} {...register("company")} />
           </Field>
           <Field label="What service do you need?" error={errors.service?.message} id="service" full>
-            <select id="service" aria-invalid={Boolean(errors.service)} className={cn(inputClass, "cursor-pointer bg-background")} {...register("service")}>
+            <select id="service" aria-invalid={Boolean(errors.service)} className={cn(inputClass, "max-w-full cursor-pointer truncate bg-background pr-6")} {...register("service")}>
               <option value="">Choose a service</option>
               {services.map((service) => <option key={service.id} value={service.title}>{service.title}</option>)}
               <option value="Multiple Services">Multiple Services</option>

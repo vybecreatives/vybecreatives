@@ -7,6 +7,28 @@ export type EnquiryResult = { ok: true } | { ok: false; message: string };
 const OWNER_EMAIL = "teamvybecreatives@gmail.com";
 const optional = (value: string) => value.trim() || null;
 
+// Sliding-window IP rate limiter (max 5 submissions per 10 minutes per IP in warm function instance)
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+const rateLimitMap = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const timestamps = (rateLimitMap.get(ip) ?? []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  if (timestamps.length >= RATE_LIMIT_MAX) {
+    rateLimitMap.set(ip, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  rateLimitMap.set(ip, timestamps);
+  if (rateLimitMap.size > 500) {
+    for (const [key, list] of rateLimitMap.entries()) {
+      if (list.every((t) => now - t >= RATE_LIMIT_WINDOW_MS)) rateLimitMap.delete(key);
+    }
+  }
+  return false;
+}
+
 function formatEnquiryText(data: EnquiryInput, submittedAt: string, submissionId?: string): string {
   return [
     "A new project enquiry was submitted through the Vybe Creatives website.",
@@ -105,6 +127,20 @@ export const submitEnquiry = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<EnquiryResult> => {
     // Silent honeypot exit for automated spam bots
     if (data.trap?.trim()) return { ok: true };
+
+    const { getRequestHeader, getRequestIP } = await import("@tanstack/react-start/server");
+    const clientIp =
+      getRequestHeader("x-forwarded-for")?.split(",")[0]?.trim() ||
+      getRequestHeader("x-real-ip")?.trim() ||
+      getRequestIP() ||
+      "unknown";
+
+    if (isRateLimited(clientIp)) {
+      return {
+        ok: false,
+        message: "Too many enquiries sent recently. Please wait a few minutes or email teamvybecreatives@gmail.com directly.",
+      };
+    }
 
     const submittedAt = new Date().toLocaleString("en-IN", {
       timeZone: "Asia/Kolkata",

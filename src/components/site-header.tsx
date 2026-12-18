@@ -57,7 +57,7 @@ export function SiteHeader() {
             onClick={() => handleNavClick("/")}
             className="relative z-50 shrink-0"
           >
-            <BrandLogo className="w-36 sm:w-40" />
+            <BrandLogo className="w-32 sm:w-40" />
           </Link>
           <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
             {navItems.map((item) => {

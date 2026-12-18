@@ -46,11 +46,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#161412" },
-      { title: "Vybe Creatives | Creative Studio" },
-      { name: "description", content: "Vybe Creatives is a creative studio bringing brands, digital experiences, content and technology together." },
+      { title: "Vybe Creatives | Creative Studio in Bangalore" },
+      { name: "description", content: "Vybe Creatives is a creative studio in Bangalore offering branding, digital marketing, content creation, website development, AI automation and mobile app solutions." },
       { name: "author", content: "Vybe Creatives" },
-      { property: "og:title", content: "Vybe Creatives | Creative Studio" },
-      { property: "og:description", content: "Vybe Creatives is a creative studio bringing brands, digital experiences, content and technology together." },
+      { property: "og:title", content: "Vybe Creatives | Creative Studio in Bangalore" },
+      { property: "og:description", content: "Vybe Creatives is a creative studio in Bangalore offering branding, digital marketing, content creation, website development, AI automation and mobile app solutions." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
@@ -90,12 +90,6 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
-  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>

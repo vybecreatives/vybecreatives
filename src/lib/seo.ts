@@ -1,4 +1,4 @@
-export const SITE_URL = "https://vybecreatives.vercel.app";
+export const SITE_URL = "https://vybecreatives.com";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/afterlight.webp`;
 
 export const STUDIO_INFO = {

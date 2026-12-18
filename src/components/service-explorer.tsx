@@ -31,7 +31,7 @@ export function ServiceExplorer({
               onClick={() => onSelect(open ? "" : service.id)}
               aria-expanded={open}
               aria-controls={`service-panel-${service.id}`}
-              className="group grid w-full grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-3 py-6 text-left sm:grid-cols-[6.5rem_minmax(0,1fr)_auto] sm:gap-6 sm:py-8"
+              className="group grid w-full grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 py-5 text-left sm:grid-cols-[6.5rem_minmax(0,1fr)_auto] sm:gap-6 sm:py-8"
             >
               <div className="flex items-center gap-3">
                 <span className={cn("font-mono text-xs transition-colors", open ? "text-brand-orange" : "text-cream/45")}>
@@ -39,11 +39,11 @@ export function ServiceExplorer({
                 </span>
                 <AnimatedServiceIcon icon={service.icon} active={open} className="hidden sm:inline-flex" />
               </div>
-              <div>
-                <span className="block font-display text-[clamp(1.2rem,2.1vw,2.1rem)] font-semibold leading-none tracking-[-0.04em] text-cream transition-transform duration-500 group-hover:translate-x-2">
+              <div className="min-w-0">
+                <span className="block font-display text-[clamp(1.15rem,2.1vw,2.1rem)] font-semibold leading-tight tracking-[-0.035em] text-cream transition-transform duration-500 sm:group-hover:translate-x-2">
                   {service.title}
                 </span>
-                <span className="mt-2 block text-xs text-cream/55 sm:text-sm">{service.tagline}</span>
+                <span className="mt-1.5 block text-xs text-cream/55 sm:mt-2 sm:text-sm">{service.tagline}</span>
               </div>
               <motion.span
                 animate={{ rotate: open ? 45 : 0 }}
@@ -65,7 +65,7 @@ export function ServiceExplorer({
                   transition={{ height: { duration: 0.45, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.25 } }}
                   className="overflow-hidden"
                 >
-                  <div className="grid gap-8 pb-10 pl-[3rem] pr-2 sm:grid-cols-12 sm:pl-[8rem] lg:pb-12">
+                  <div className="grid gap-8 pb-8 pl-0 pr-0 sm:grid-cols-12 sm:pl-[8rem] sm:pr-2 sm:pb-10 lg:pb-12">
                     <div className="space-y-4 sm:col-span-5">
                       <p className="text-sm leading-6 text-cream/70">{service.description}</p>
                       <p className="text-xs leading-6 text-cream/50">{service.problemSolved}</p>

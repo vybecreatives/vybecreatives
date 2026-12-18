@@ -15,13 +15,13 @@ import { buildPageHead } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     buildPageHead({
-      title: "Vybe Creatives | Creative Studio",
+      title: "Vybe Creatives | Creative Studio in Bangalore",
       description:
-        "Vybe Creatives is a creative studio bringing brands, digital experiences, content and technology together.",
+        "Vybe Creatives is a creative studio in Bangalore offering branding, digital marketing, content creation, website development, AI automation and mobile app solutions.",
       path: "/",
-      ogTitle: "Vybe Creatives | Creative Studio",
+      ogTitle: "Vybe Creatives | Creative Studio in Bangalore",
       ogDescription:
-        "Vybe Creatives is a creative studio bringing brands, digital experiences, content and technology together.",
+        "Vybe Creatives is a creative studio in Bangalore offering branding, digital marketing, content creation, website development, AI automation and mobile app solutions.",
     }),
   component: HomePage,
 });

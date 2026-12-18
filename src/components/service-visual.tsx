@@ -5,7 +5,7 @@ export function ServiceVisual({ serviceId }: { serviceId: string }) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative flex aspect-[4/3.4] w-full items-center justify-center overflow-hidden rounded-sm border border-cream/12 bg-surface-charcoal p-6 sm:p-8">
+    <div className="relative flex min-h-[15rem] w-full items-center justify-center overflow-hidden rounded-sm border border-cream/12 bg-surface-charcoal p-4 sm:aspect-[4/3.4] sm:p-8">
       <div className="surface-grid pointer-events-none absolute inset-0 opacity-50" />
       <div className="brand-glow pointer-events-none absolute size-64 opacity-40" />
 
